@@ -71,7 +71,7 @@ def validate():
         for key in ('pdf','code','data','url'): check_url(r.get(key),True)
     for r in D['news']:
         if r.get('publication') and r['publication'] not in seen:raise ValueError('Unknown news publication')
-    for k,allowed in [('projects',PROJ_TYPES),('honors',['title','scholarship']),('competitions',['national','provincial','university','other'])]:
+    for k,allowed in [('honors',['title','scholarship']),('competitions',['national','provincial','university','other'])]:
         for r in D[k]:
             if r.get('type' if k!='competitions' else 'level') not in allowed:raise ValueError(f'Invalid category in {k}: {r}')
     for k in ('github','scholar','orcid','researchgate','institution_url'):check_url(P.get(k))
@@ -154,9 +154,7 @@ def page(k,l):
             body+=block(loc(c['title'],l),[r for r in journals if r['category']==c['id']],l,3,publication)
         if not categories and not uncategorized:body+='&nbsp;\n'
         body+=block(lab(l,'conference'),[r for r in rows('publications') if r['type']=='conference'],l,renderer=publication,anchor='conference-papers')
-        body+='\n\n## '+lab(l,'projects')+' {#research-projects}\n'
-        for t in PROJ_TYPES:
-            body+=block(lab(l,t),[r for r in rows('projects') if r['type']==t],l,3,ordered=True)
+        body+=block(lab(l,'projects'),rows('projects'),l,ordered=True,anchor='research-projects')
         body+=block(lab(l,'patent'),[r for r in rows('publications') if r['type']=='patent'],l,renderer=publication,anchor='patents')
         body+=block(lab(l,'resource'),[r for r in rows('publications') if r['type']=='resource'],l,renderer=publication,anchor='open-data')
     elif k=='honors':
