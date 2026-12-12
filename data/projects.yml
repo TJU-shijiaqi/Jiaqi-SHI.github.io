@@ -1,2 +1,12 @@
-# 仅录入允许公开的内容。字段示例见 README.md。
-[]
+- start: '2024.01'
+  end: '2027.12'
+  title:
+    zh: 科研项目名称
+    en: Research Project Title
+  agency:
+    zh: 资助机构名称
+    en: Funding Agency
+  number: ''
+  role:
+    zh: 参与
+    en: Participant
