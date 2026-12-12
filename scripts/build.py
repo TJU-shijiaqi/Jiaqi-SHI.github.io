@@ -1,210 +1,186 @@
-"""Generate two Quarto projects and CVs from public YAML. No backend."""
+"""Build a bilingual Quarto academic website from public YAML files."""
 from pathlib import Path
-import argparse, os, re, shutil, subprocess, sys, html
+import argparse, os, re, shutil, subprocess, html
+from urllib.parse import urlsplit, quote
 import yaml
-from docx import Document
-from docx.shared import Pt, Cm, RGBColor
-from docx.oxml.ns import qn
 
-ROOT=Path(__file__).resolve().parents[1]
-WORK=ROOT/'_work'; OUT=ROOT/'_site'
-FILES=['profile','education','publications','news','projects','honors','competitions','conferences','services','activities','skills','resources']
-D={k:yaml.safe_load((ROOT/'data'/f'{k}.yml').read_text(encoding='utf-8')) for k in FILES}
-P=D['profile']
-LABELS={'zh':{'index':'主页','publications':'学术成果','projects':'科研项目','experience':'个人履历','cv':'个人简历','education':'教育经历','news':'近期动态','featured':'代表性学术成果','honors':'荣誉与奖学金','competitions':'学科竞赛','conferences':'学术交流','services':'学术服务','activities':'其他经历','skills':'专业技能','resources':'学术资源','journal':'期刊论文','conference':'会议论文','preprint':'预印本','patent':'知识产权','report':'学术报告','edit':'编辑内容','switch':'English','accepted':'已录用','published':'已发表','pdf':'PDF 简历','docx':'Word 简历','none':'相关记录将在核实后更新。'},'en':{'index':'Home','publications':'Publications','projects':'Projects','experience':'Experience','cv':'CV','education':'Education','news':'Recent News','featured':'Selected Publications','honors':'Honors & Scholarships','competitions':'Competitions','conferences':'Academic Activities','services':'Academic Service','activities':'Other Experience','skills':'Technical Skills','resources':'Research Resources','journal':'Journal Articles','conference':'Conference Papers','preprint':'Preprints','patent':'Intellectual Property','report':'Presentations','edit':'Edit content','switch':'中文','accepted':'Accepted','published':'Published','pdf':'PDF CV','docx':'Word CV','none':'Records will be added as they become available.'}}
-NAV=['index','publications','projects','experience','cv']
-EXPERIENCE=['education','honors','competitions','conferences','services','activities','skills']
-PUB_TYPES=['journal','conference','preprint','patent','report']
+ROOT = Path(__file__).resolve().parents[1]
+WORK, OUT = ROOT/'_work', ROOT/'_site'
+NAV = ['index','research','publications','honors','experience']
+FILES = ['profile','research','publication_categories','publications','projects','honors','competitions','education','experience','services','news']
+D = {k: yaml.safe_load((ROOT/'data'/f'{k}.yml').read_text(encoding='utf-8')) for k in FILES}
+P = D['profile']
+REPO = os.environ.get('GITHUB_REPOSITORY') or P['repository']
+BRANCH = os.environ.get('GITHUB_REF_NAME','main')
+L = {'zh': ['主页','科学研究','学术成果','荣誉奖励','个人经历'], 'en': ['Home','Research','Publications','Honors & Awards','Experience']}
+LABEL = {l: dict(zip(NAV,v)) for l,v in L.items()}
+LABEL['zh'].update(profile='个人资料',publication_categories='论文研究方向分类',projects='研究项目',education='教育经历',services='学术服务与兼职',news='近期动态',competitions='学科竞赛',journal='期刊论文',conference='会议论文',preprint='预印本',patent='发明专利',software='软件著作权',resource='开源软件与科研数据',accepted='已录用',published='已发表',released='已公开',awarded='已授权',applied='已申请',title='荣誉称号',scholarship='奖学金',work='科研与工作经历',direction='研究方向',vertical='纵向科研项目',engineering='重大工程关键技术研究项目',industry='企业产学研合作项目',international='国际合作研究项目',student='学生科研与创新项目',national='国家级竞赛',provincial='省部级竞赛',university='校级竞赛',other='其他竞赛')
+LABEL['en'].update(profile='Profile',publication_categories='Publication categories',projects='Research Projects',education='Education',services='Academic Services & Appointments',news='Recent News',competitions='Academic Competitions',journal='Journal Articles',conference='Conference Papers',preprint='Preprints',patent='Patents',software='Software Copyrights',resource='Open-source Software & Research Data',accepted='Accepted',published='Published',released='Released',awarded='Granted',applied='Filed',title='Honors & Distinctions',scholarship='Scholarships',work='Research & Professional Experience',direction='Research Interests',vertical='Funded Research Projects',engineering='Major Engineering Projects',industry='Industry–University Collaboration',international='International Research Collaboration',student='Student Research & Innovation Projects',national='National Competitions',provincial='Provincial Competitions',university='University Competitions',other='Other Competitions')
+PUB_TYPES=['journal','conference','preprint','patent','software','resource']
+PROJ_TYPES=['vertical','engineering','industry','international','student']
+EDIT={'index':['profile','news','education','honors','competitions','services'], 'research':['research','projects'], 'publications':['publication_categories','publications','profile'], 'honors':['honors','competitions'], 'experience':['education','experience','services']}
 
-def loc(x,l):
-    if isinstance(x,dict): return x.get(l) or x.get('en') or x.get('zh') or ''
-    return x or ''
-def md(x): return str(x or '').replace('\\','\\\\').replace('*','\\*').replace('[','\\[').replace(']','\\]')
-def label(l,k): return LABELS[l][k]
-def sorted_rows(k): return sorted(D[k],key=lambda r:str(r.get('date') or r.get('start') or r.get('year') or ''),reverse=True)
-def dates(r,l):
-    start=str(r.get('start') or r.get('date') or '')
+def loc(v,l):
+    return (v.get(l) or v.get('en') or v.get('zh') or '') if isinstance(v,dict) else (v if v is not None else '')
+def md(v):
+    return str(v or '').replace('\\','\\\\').replace('*','\\*').replace('[','\\[').replace(']','\\]').replace('<','&lt;').replace('>','&gt;')
+def lab(l,k): return LABEL[l][k]
+def b(v): return '**'+md(v)+'**'
+def url(v): return str(v).replace(' ','%20').replace('(','%28').replace(')','%29').replace('<','%3C').replace('>','%3E')
+def link(label,target): return f'[{md(label)}](<{url(target)}>)'
+def date(r,l):
+    start=str(r.get('start') or r.get('date') or r.get('year') or '')
     end=str(r.get('end') or '')
-    return ' – '.join(x for x in (start,end) if x)
+    if end.lower() in ('present','至今'): end='至今' if l=='zh' else 'Present'
+    return ' – '.join(v for v in (start,end) if v)
+def rows(k): return sorted(D[k],key=lambda r:str(r.get('date') or r.get('start') or r.get('year') or ''),reverse=True)
+def doi(r):
+    v=str(r.get('doi') or '').strip()
+    return re.sub(r'^https?://(?:dx\.)?doi\.org/','',v,flags=re.I)
+def check_url(v,local=False):
+    if not v:return
+    if local and not urlsplit(str(v)).scheme:
+        p=Path(v)
+        if p.is_absolute() or '..' in p.parts or not str(v).startswith(('assets/','papers/')) or not (ROOT/p).is_file():raise ValueError(f'Invalid local link: {v}; use assets/ or papers/')
+    elif urlsplit(str(v)).scheme not in ('http','https') or not urlsplit(str(v)).netloc:raise ValueError(f'Expected http(s) link: {v}')
 def validate():
-    if not isinstance(P,dict): raise ValueError('profile must be a mapping')
-    for key in FILES[1:]:
-        if not isinstance(D[key],list) or not all(isinstance(r,dict) for r in D[key]): raise ValueError(key+' must be a YAML list of mappings')
-    ids=set()
-    for r in D['publications']:
-        for k in ('id','type','year','title','authors','venue','status'):
-            if not r.get(k): raise ValueError('Missing publication field: '+k)
-        if r['id'] in ids: raise ValueError('Duplicate publication ID: '+r['id'])
-        ids.add(r['id'])
-        if r['type'] not in PUB_TYPES or r['status'] not in ('published','accepted','preprint'): raise ValueError('Only public, verified results allowed; check type/status: '+r['id'])
-        if not re.fullmatch(r'\d{4}',str(r['year'])): raise ValueError('Invalid year: '+r['id'])
-        for l in ('zh','en'):
-            a=loc(r['authors'],l)
-            if not isinstance(a,list) or not all(isinstance(v,str) and v.strip() for v in a): raise ValueError('Authors must be lists')
-            i=r.get('self_index',-1)
-            if not isinstance(i,int) or not -1<=i<len(a): raise ValueError('Invalid self_index')
-        if r.get('doi') and not re.fullmatch(r'10\.\d{4,9}/\S+',r['doi']): raise ValueError('Invalid DOI: '+r['doi'])
-    for r in D['news']:
-        if r.get('publication') and r['publication'] not in ids: raise ValueError('Unknown news publication')
-    if P.get('photo'):
-        photo=Path(P['photo'])
-        if photo.is_absolute() or '..' in photo.parts or not (ROOT/'assets'/photo).is_file(): raise ValueError('Photo must exist under assets/')
+    if not re.fullmatch(r'[\w.-]+/[\w.-]+',REPO): raise ValueError('Invalid repository')
     for k in FILES[1:]:
+        if not isinstance(D[k],list) or not all(isinstance(r,dict) for r in D[k]):raise ValueError(f'{k}.yml must be a list')
         for r in D[k]:
-            if r.get('visibility','public')!='public': raise ValueError('Private records must never enter this repository')
-            if not loc(r.get('title'),'zh') or not loc(r.get('title'),'en'): raise ValueError('Missing title in '+k)
+            if r.get('visibility','public')!='public': raise ValueError('Private records must stay outside this public repository')
+            if not loc(r.get('title'),'zh'): raise ValueError(f'Missing title in {k}')
+    ids=[r.get('id') for r in D['publication_categories']]
+    if not all(isinstance(i,str) and i for i in ids) or len(ids)!=len(set(ids)):raise ValueError('Publication category IDs must be unique and nonempty')
+    seen=set()
+    for r in D['publications']:
+        i=r.get('id'); typ=r.get('type')
+        if not i or i in seen:raise ValueError(f'Missing/duplicate publication id: {i}')
+        seen.add(i)
+        if typ not in PUB_TYPES:raise ValueError(f'Invalid publication type: {i}')
+        if not re.fullmatch(r'\d{4}',str(r.get('year',''))):raise ValueError(f'Invalid publication year: {i}')
+        if typ=='journal' and r.get('category') not in ids:raise ValueError(f'Unknown category in {i}; add it to publication_categories.yml')
+        if typ in ('journal','conference','preprint'):
+            if r.get('status') not in ('published','accepted','preprint'):raise ValueError(f'Only public papers allowed: {i}')
+            for l in L:
+                a=loc(r.get('authors'),l)
+                if not isinstance(a,list) or not a or not all(isinstance(s,str) and s.strip() for s in a):raise ValueError(f'Invalid authors: {i}')
+                j=r.get('self_index',-1)
+                if not isinstance(j,int) or not -1<=j<len(a):raise ValueError(f'Invalid self_index: {i}')
+            if not loc(r.get('venue'),'zh'):raise ValueError(f'Missing venue: {i}')
+        if doi(r) and not re.fullmatch(r'10\.\d{4,9}/\S+',doi(r)):raise ValueError(f'Invalid DOI: {i}')
+        for key in ('pdf','code','data','url'): check_url(r.get(key),True)
+    for r in D['news']:
+        if r.get('publication') and r['publication'] not in seen:raise ValueError('Unknown news publication')
+    for k,allowed in [('projects',PROJ_TYPES),('honors',['title','scholarship']),('competitions',['national','provincial','university','other'])]:
+        for r in D[k]:
+            if r.get('type' if k!='competitions' else 'level') not in allowed:raise ValueError(f'Invalid category in {k}: {r}')
+    for k in ('github','scholar','orcid','researchgate','institution_url'):check_url(P.get(k))
+    if P.get('photo'):
+        check_url(P['photo'],True)
+        if not str(P['photo']).startswith('assets/'):raise ValueError('Photo must be in assets/')
 
-def links(l):
-    vals=[]
-    if P.get('email'): vals.append('[Email](mailto:'+P['email']+')')
-    for k,t in [('github','GitHub'),('scholar','Google Scholar'),('orcid','ORCID'),('researchgate','ResearchGate')]:
-        if P.get(k): vals.append(f'[{t}]({P[k]})')
-    vals.append(f'[{label(l,"cv")}](cv.html)')
-    return ' · '.join(vals)
-def pub_parts(r,l):
-    a=loc(r['authors'],l); title=loc(r['title'],l); venue=loc(r['venue'],l)
-    tail=', '.join(str(x) for x in (r.get('year'),r.get('volume'),r.get('pages')) if x)
-    state='' if r['status']=='published' else ' ('+LABELS[l].get(r['status'],r['status'])+')'
-    lang=' (in Chinese)' if l=='en' and r.get('language')=='zh' else ''
-    return a,title,venue,tail+state+lang
+def profiles(l,home=False):
+    result=[]
+    if home and P.get('email'):result.append(link('电子邮箱：'+P['email'] if l=='zh' else 'Email: '+P['email'],'mailto:'+P['email']))
+    for k,t in [('github','GitHub'),('scholar','谷歌学术' if l=='zh' else 'Google Scholar'),('orcid','ORCID'),('researchgate','ResearchGate')]:
+        if P.get(k) and (home or k!='github'):result.append(link(t,P[k]))
+    return result
 
 def publication(r,l):
-    a,title,venue,tail=pub_parts(r,l)
-    authors=', '.join('**'+md(s)+'**' if i==r.get('self_index') else md(s) for i,s in enumerate(a))
-    txt=f'{authors}{"" if authors.endswith(".") else "."} {md(title)}. **{md(venue)}**, {md(tail)}.'
+    title=loc(r['title'],l); venue=loc(r.get('venue'),l); a=loc(r.get('authors'),l)
+    authors=', '.join(b(s) if i==r.get('self_index') else md(s) for i,s in enumerate(a)) if isinstance(a,list) else md(a)
+    prefix=authors+(' ' if authors.endswith('.') else '. ') if authors else ''
+    tail=', '.join(str(v) for v in [r.get('year'),r.get('volume'),r.get('pages'),r.get('number')] if v)
+    status=r.get('status'); state=' ('+lab(l,status)+')' if status in ('accepted','awarded','applied') else ''
+    lang=' (in Chinese)' if l=='en' and r.get('language')=='zh' else ''
+    s=prefix+md(title)+'. '+(b(venue)+', ' if venue else '')+md(tail)+state+lang+'.'
+    details=loc(r.get('detail'),l)
+    if details:s+=' '+md(details)
     ll=[]
-    if r.get('doi'): ll.append('[DOI](https://doi.org/'+r['doi']+')')
-    for k,t in [('pdf','PDF'),('code','Code'),('data','Data')]:
-        if r.get(k): ll.append(f'[{t}]({r[k]})')
-    if ll: txt+=' '+ ' · '.join(ll)
-    return txt
-
+    if doi(r):ll.append(link('DOI','https://doi.org/'+doi(r)))
+    for k,t in [('pdf','PDF'),('code','Code'),('data','Data'),('url','链接' if l=='zh' else 'Link')]:
+        if r.get(k):ll.append(link(t,r[k]))
+    return s+(' '+ ' · '.join(ll) if ll else '')
 def entry(r,l):
-    date=dates(r,l); detail=loc(r.get('detail'),l); title=md(loc(r['title'],l))
-    prefix=f'**{md(date)}**　' if date else ''
-    if r.get('publication'):
-        paper=next(x for x in D['publications'] if x['id']==r['publication'])
-        if paper.get('doi'): title=f'[{title}](https://doi.org/{paper["doi"]})'
-    else: title='**'+title+'**'
-    return prefix+title+(' — '+md(detail) if detail else '')
-def news_rows(l):
-    rows=list(D['news']); linked={r.get('publication') for r in rows}
+    parts=[b(date(r,l))] if date(r,l) else []
+    title=loc(r['title'],l); paper=next((p for p in D['publications'] if p['id']==r.get('publication')),None)
+    if paper and doi(paper):parts.append(link(title,'https://doi.org/'+doi(paper)))
+    else:parts.append(b(title) if not r.get('publication') else md(title))
+    for k in ('agency','number','detail','role','rank','contribution'):
+        v=loc(r.get(k),l)
+        if v:parts.append(md(v))
+    return '　'.join(parts)
+def block(title, rr, l,level=2,renderer=entry,ordered=False):
+    if not rr:return ''
+    return '\n\n'+'#'*level+' '+md(title)+'\n\n'+'\n\n'.join(('1. ' if ordered else '- ')+renderer(r,l) for r in rr)+'\n'
+def group(title,groups,l):
+    content=''.join(groups)
+    return '\n\n## '+md(title)+'\n'+content if content else ''
+def news(l):
+    rr=list(D['news']); linked={r.get('publication') for r in rr}
     for r in D['publications']:
-        if r['id'] in linked or r['status'] not in ('published','accepted') or r.get('news',True) is False:continue
-        date=str(r.get('publication_date') or r['year'])
-        status=label(l,r['status']); title=loc(r['title'],l); venue=loc(r['venue'],l)
-        text=((f'论文“{title}”发表于 {venue}。' if r['status']=='published' else f'论文“{title}”被 {venue} 接收。') if l=='zh' else f'{status}: {title}, {venue}.')
-        rows.append({'date':date,'title':{l:text},'publication':r['id']})
-    return sorted(rows,key=lambda x:str(x.get('date','')),reverse=True)
-def section(k,l,rows=None):
-    rows=sorted_rows(k) if rows is None else rows
-    if not rows:return ''
-    return '\n\n## '+label(l,k)+'\n\n'+'\n'.join('- '+entry(r,l) for r in rows)+'\n'
-def pubs(l,featured=False):
-    rows=sorted_rows('publications')
-    if featured: rows=[r for r in rows if r.get('featured')][:5]
-    out=[]
-    if featured:
-        return ('\n\n## '+label(l,'featured')+'\n\n::: {.publications}\n\n'+'\n\n'.join('- '+publication(r,l) for r in rows)+'\n\n:::\n\n['+label(l,'publications')+' →](publications.html)\n') if rows else ''
-    for t in PUB_TYPES:
-        rr=[r for r in rows if r['type']==t]
-        if not rr:continue
-        out.append('## '+label(l,t)+'\n')
-        for y in sorted({str(r['year']) for r in rr},reverse=True):
-            out.append('### '+y+'\n\n::: {.publications}\n\n'+'\n\n'.join(f'{i}. '+publication(r,l) for i,r in enumerate([r for r in rr if str(r['year'])==y],1))+'\n\n:::\n')
-    return '\n\n'.join(out)
-def edit_links(l,k):
-    repo=os.environ.get('GITHUB_REPOSITORY') or P.get('repository','')
-    if not repo:return ''
-    if not re.fullmatch(r'[\w.-]+/[\w.-]+',repo): raise ValueError('repository should be owner/repo')
-    keys={'index':['profile','news','education','publications','honors'],'publications':['publications'],'projects':['projects','resources'],'experience':EXPERIENCE,'cv':['profile','education','publications','projects','honors','competitions','conferences','services','activities','skills']}[k]
-    branch=os.environ.get('GITHUB_REF_NAME','main')
-    names={'profile':'个人简介' if l=='zh' else 'Profile'}
-    return '\n\n::: {.page-tools}\n'+label(l,'edit')+': '+ ' · '.join(f'[{names.get(x,LABELS[l].get(x,x))}](https://github.com/{repo}/edit/{branch}/data/{x}.yml)' for x in keys)+'\n\n:::\n'
+        if r['type'] not in ('journal','conference') or r['status'] not in ('published','accepted') or r['id'] in linked or r.get('news',True) is False:continue
+        t=loc(r['title'],l);v=loc(r['venue'],l)
+        text=(f'论文“{t}”发表于 {v}。' if r['status']=='published' else f'论文“{t}”被 {v} 接收。') if l=='zh' else f'{lab(l,r["status"])}: {t}, {v}.'
+        rr.append({'date':str(r.get('publication_date') or r['year']),'title':{l:text},'publication':r['id']})
+    for k in ('honors','competitions'):
+        for r in D[k]:
+            if r.get('news') is True:rr.append(r)
+    return sorted(rr,key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
+def edit(l,k):
+    base=f'https://github.com/{REPO}/edit/{quote(BRANCH,safe="")}/data/'
+    vals=[link(lab(l,x),base+x+'.yml') for x in EDIT[k]]
+    return '\n\n::: {.page-tools}\n\n'+('编辑内容：' if l=='zh' else 'Edit content: ' )+' · '.join(vals)+' · '+link('反馈问题' if l=='zh' else 'Report an issue',f'https://github.com/{REPO}/issues/new')+'\n\n:::\n'
+def home(l):
+    photo='!['+md(loc(P['name'],l))+']('+url(P['photo'])+')' if P.get('photo') else ''
+    side='\n\n'.join(filter(None,[photo,'::: {.person-name}\n\n'+b(loc(P['name'],l))+'\n\n:::',md(loc(P['position'],l)),link(loc(P['institution'],l),P['institution_url']) if P.get('institution_url') else md(loc(P['institution'],l)), '\n\n'.join(profiles(l,True))]))
+    featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
+    main=loc(P['bio'],l)+block(lab(l,'news'),news(l),l)+block(lab(l,'education'),rows('education'),l)+block('荣誉与奖项' if l=='zh' else 'Selected Honors & Awards',featured,l)+block('学术服务' if l=='zh' else 'Academic Service',[r for r in rows('services') if r.get('featured',True)][:8],l)
+    return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n:::::\n'
 def page(k,l):
-    other='en' if l=='zh' else 'zh'
-    if k=='index':
-        body='::: {.profile-intro}\n\n'
-        if P.get('photo'): body+='::: {.profile-photo}\n\n!['+md(loc(P['name'],l))+'](assets/'+P['photo']+')\n\n:::\n\n'
-        body+='::: {.profile-position}\n'+md(loc(P['position'],l))+'\n:::\n\n::: {.profile-links}\n'+links(l)+'\n:::\n\n'+loc(P['bio'],l)+'\n\n:::\n'
-        body+=section('news',l,news_rows(l)[:6])+section('education',l)+pubs(l,True)+section('honors',l,[r for r in sorted_rows('honors') if r.get('featured')][:6])+section('services',l,[r for r in sorted_rows('services') if r.get('featured')][:5])
-    elif k=='publications': body=pubs(l)
-    elif k=='projects': body='\n'.join(section(x,l) for x in ['projects','resources']).strip() or label(l,'none')
-    elif k=='experience': body='\n'.join(section(x,l) for x in EXPERIENCE)
-    else:
-        body=f'[{label(l,"pdf")}](../files/CV_{l}.pdf) · [{label(l,"docx")}](../files/CV_{l}.docx)\n\n'+section('education',l)+pubs(l)+''.join(section(x,l) for x in ['projects']+EXPERIENCE[1:])
-    switch=f'\n\n[ {label(l,"switch")} ](../{other}/{k}.html)\n'
-    return '---\n'+yaml.safe_dump({'title':loc(P['name'],l) if k=='index' else label(l,k),'toc':k!='index'},allow_unicode=True,sort_keys=False)+'---\n\n'+body+edit_links(l,k)+switch
-
+    if k=='index':body=home(l)
+    elif k=='research':
+        body=block(lab(l,'direction'),D['research'],l,ordered=True)+group(lab(l,'projects'),[block(lab(l,t),[r for r in rows('projects') if r['type']==t],l,3,ordered=True) for t in PROJ_TYPES],l)
+    elif k=='publications':
+        pl=profiles(l); body=(('学者主页：' if l=='zh' else 'Scholar profiles: ')+' · '.join(pl)+'\n\n') if pl else ''
+        body+=group(lab(l,'journal'),[block(loc(c['title'],l),[r for r in rows('publications') if r['type']=='journal' and r['category']==c['id']],l,3,publication) for c in D['publication_categories']],l)
+        for t in PUB_TYPES[1:]:body+=block(lab(l,t),[r for r in rows('publications') if r['type']==t],l,renderer=publication)
+    elif k=='honors':
+        body=''.join(block(lab(l,t),[r for r in rows('honors') if r['type']==t],l) for t in ('title','scholarship'))
+        body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3) for t in ('national','provincial','university','other')],l)
+    else:body=block(lab(l,'education'),rows('education'),l)+block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
+    meta={'title':loc(P['name'],l) if k=='index' else lab(l,k),'toc':k!='index','page-layout':'full' if k=='index' else 'article'}
+    return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+edit(l,k)+'\n'
 def prepare():
     if WORK.exists():shutil.rmtree(WORK)
     WORK.mkdir()
-    for l in ('zh','en'):
-        base=WORK/l; base.mkdir(); shutil.copytree(ROOT/'assets',base/'assets',ignore=shutil.ignore_patterns('README.md'))
-        other='en' if l=='zh' else 'zh'
-        cfg={'project':{'type':'website','output-dir':'_site','render':[x+'.qmd' for x in NAV],'resources':['assets/']},'lang':'zh-CN' if l=='zh' else 'en','website':{'title':loc(P['name'],l),'search':True,'navbar':{'background':'light','left':[{'text':label(l,k),'href':k+'.qmd'} for k in NAV],'right':[{'text':label(l,'switch'),'href':'../'+other+'/index.html'}]},'page-footer':{'left':'© '+loc(P['name'],l),'right':'Built with [Quarto](https://quarto.org/)'}},'format':{'html':{'theme':'cosmo','css':'assets/style.css','toc':True,'toc-location':'right','smooth-scroll':True,'page-layout':'article'}}}
+    for l in L:
+        base=WORK/l;base.mkdir()
+        for folder in ('assets','papers'):
+            if (ROOT/folder).exists():shutil.copytree(ROOT/folder,base/folder,ignore=shutil.ignore_patterns('README.md'))
+        other='en' if l=='zh' else 'zh'; switch='EN' if l=='zh' else '中文'
+        # Absolute path is deliberately avoided: project Pages lives below a repo subpath.
+        # JS changes the language link to the corresponding page, not only the other home.
+        script=f'''<script>document.addEventListener('DOMContentLoaded',function(){{const a=[...document.querySelectorAll('.navbar a')].find(x=>x.textContent.trim()==={switch!r});if(a){{const page=location.pathname.split('/').pop()||'index.html';a.setAttribute('href','../{other}/'+page);}}}});</script>'''
+        (base/'switch.html').write_text(script,encoding='utf-8')
+        cfg={'project':{'type':'website','output-dir':'_site','render':[k+'.qmd' for k in NAV],'resources':[x+'/' for x in ('assets','papers') if (base/x).exists()]},'lang':'zh-CN' if l=='zh' else 'en','website':{'title':loc(P['name'],l),'search':True,'navbar':{'background':'light','left':[{'text':lab(l,k),'href':k+'.qmd'} for k in NAV],'right':[{'text':switch,'href':'../'+other+'/index.html'}]},'page-footer':{'left':'© '+loc(P['name'],l),'right':('使用 [Quarto](https://quarto.org/) 构建' if l=='zh' else 'Built with [Quarto](https://quarto.org/)')}},'format':{'html':{'theme':'cosmo','css':'assets/style.css','toc':True,'toc-depth':3,'toc-location':'right','toc-title':'该页面内容' if l=='zh' else 'On this page','smooth-scroll':True,'include-after-body':'switch.html','grid':{'body-width':'850px','margin-width':'220px'}}}}
         (base/'_quarto.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False),encoding='utf-8')
         for k in NAV:(base/(k+'.qmd')).write_text(page(k,l),encoding='utf-8')
-
-def cv(l,dest):
-    d=Document(); sec=d.sections[0]; sec.top_margin=Cm(1.9);sec.bottom_margin=Cm(1.9);sec.left_margin=Cm(2.1);sec.right_margin=Cm(2.1)
-    font='Noto Sans CJK SC' if l=='zh' else 'Liberation Sans'
-    for style_name in ['Normal','Title','Subtitle','Heading 1','Heading 2']:
-        s=d.styles[style_name]; s.font.name=font;s.element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),font);s.font.color.rgb=RGBColor.from_string('243746' if style_name!='Normal' else '25282B')
-    n=d.styles['Normal'];n.font.size=Pt(10.5);n.paragraph_format.space_after=Pt(5);n.paragraph_format.line_spacing=1.14
-    t=d.styles['Title'];t.font.size=Pt(24);t.font.bold=True;t.paragraph_format.space_after=Pt(3)
-    h=d.styles['Heading 1'];h.font.size=Pt(13);h.font.bold=True;h.paragraph_format.space_before=Pt(12);h.paragraph_format.space_after=Pt(5)
-    d.add_paragraph(loc(P['name'],l),'Title');d.add_paragraph(loc(P['position'],l));
-    if P.get('email'):d.add_paragraph(P['email'])
-    def cv_section(k):
-        rows=sorted_rows(k)
-        if not rows:return
-        d.add_heading(label(l,k),1)
-        for r in rows:
-            p=d.add_paragraph(); date=dates(r,l)
-            if date:p.add_run(date+'  ').bold=True
-            p.add_run(loc(r['title'],l)).bold=True
-            if loc(r.get('detail'),l):p.add_run(' — '+loc(r['detail'],l))
-    cv_section('education')
-    d.add_heading('研究简介' if l=='zh' else 'Research Profile',1);d.add_paragraph(loc(P['bio'],l))
-    for typ in PUB_TYPES:
-        rr=[r for r in sorted_rows('publications') if r['type']==typ]
-        if not rr:continue
-        d.add_heading(label(l,typ),1)
-        for i,r in enumerate(rr,1):
-            a,title,venue,tail=pub_parts(r,l);p=d.add_paragraph();p.add_run(f'{i}. ')
-            for j,name in enumerate(a):
-                if j:p.add_run(', ')
-                p.add_run(name).bold=j==r.get('self_index')
-            p.add_run(('' if a[-1].endswith('.') else '.')+' '+title+'. ');p.add_run(venue).bold=True;p.add_run(', '+tail+'.')
-            if r.get('doi'):p.add_run('\nhttps://doi.org/'+r['doi'])
-    for k in ['projects']+EXPERIENCE[1:]+['resources']:cv_section(k)
-    dest.mkdir(parents=True,exist_ok=True);path=dest/f'CV_{l}.docx';d.save(path)
-    return path
-
-def convert_cv(dest):
-    lo=shutil.which('libreoffice') or shutil.which('soffice')
-    if not lo:raise RuntimeError('Install LibreOffice for automatic PDF export')
-    for l in ('zh','en'):
-        p=cv(l,dest); subprocess.run([lo,'-env:UserInstallation='+ (WORK/'lo-profile').resolve().as_uri(),'--headless','--convert-to','pdf','--outdir',str(dest),str(p)],check=True)
-        if not p.with_suffix('.pdf').is_file():raise RuntimeError('PDF conversion failed')
 def build():
     validate();prepare()
-    if not shutil.which('quarto'):raise RuntimeError('Quarto CLI is required; generated source available in _work/')
+    if not shutil.which('quarto'):raise RuntimeError('Quarto CLI required; source generated in _work/')
     if OUT.exists():shutil.rmtree(OUT)
-    OUT.mkdir();convert_cv(OUT/'files');shutil.copytree(OUT/'files',WORK/'files')
-    for l in ('zh','en'):
+    OUT.mkdir()
+    for l in L:
         subprocess.run(['quarto','render'],cwd=WORK/l,check=True)
         shutil.copytree(WORK/l/'_site',OUT/l)
         for k in NAV:
-            if not (OUT/l/(k+'.html')).is_file():raise RuntimeError('Missing output '+l+'/'+k)
+            if not (OUT/l/(k+'.html')).is_file():raise RuntimeError(f'Missing rendered page {l}/{k}')
     (OUT/'index.html').write_text('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=zh/"><title>'+html.escape(loc(P['name'],'zh'))+'</title><a href="zh/">中文</a> · <a href="en/">English</a></html>',encoding='utf-8')
     (OUT/'.nojekyll').touch()
     print('Built:',OUT)
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--prepare-only',action='store_true');parser.add_argument('--test-cv',action='store_true');args=parser.parse_args()
-    if args.prepare_only or args.test_cv:
-        validate();prepare()
-        if args.test_cv:convert_cv(WORK/'cv-test')
-        print('Data validated; Quarto sources prepared in',WORK)
+    p=argparse.ArgumentParser();p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+    if a.prepare_only:validate();prepare();print('Validated; generated 10 Quarto pages in',WORK)
     else:build()

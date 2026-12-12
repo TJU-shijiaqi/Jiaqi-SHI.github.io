@@ -2,17 +2,27 @@ name:
   zh: 史佳祺
   en: Jiaqi Shi
 position:
-  zh: 同济大学 · 结构工程博士研究生
-  en: Ph.D. Student in Structural Engineering, Tongji University
+  zh: 博士候选人
+  en: Ph.D. Candidate
 bio:
-  zh: 我是同济大学结构工程专业博士研究生，主要从事钢结构、计算力学与人工智能交叉领域研究，关注材料本构建模、结构非线性分析以及物理与知识增强的智能计算方法。
-  en: I am a Ph.D. student in Structural Engineering at Tongji University. My research lies at the intersection
-    of steel structures, computational mechanics and artificial intelligence, with interests in constitutive modeling,
-    nonlinear structural analysis, and physics- and knowledge-enhanced computational methods.
+  zh: '我是史佳祺，[同济大学](https://www.tongji.edu.cn/)建筑工程系博士候选人，主要从事钢结构智能计算与计算力学研究。
+
+
+    我的研究兴趣包括钢材力学性能与本构建模、结构非线性计算以及人工智能在结构工程中的应用。'
+  en: 'I am Jiaqi Shi, a Ph.D. candidate in Structural Engineering at [Tongji University](https://www.tongji.edu.cn/). My
+    research focuses on intelligent computational methods for steel structures and computational mechanics.
+
+
+    My research interests include the mechanical properties and constitutive modeling of structural steels, nonlinear structural
+    analysis, and artificial intelligence in structural engineering.'
 email: ''
 photo: ''
-github: ''
+github: https://github.com/TJU-shijiaqi
 scholar: ''
 orcid: ''
 researchgate: ''
-repository: ''
+repository: TJU-shijiaqi/Jiaqi-SHI.github.io
+institution:
+  zh: 同济大学
+  en: Tongji University
+institution_url: https://www.tongji.edu.cn/

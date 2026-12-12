@@ -1,1 +1,1 @@
-将自己的公开照片放在此目录，例如 profile.jpg，然后在 data/profile.yml 中设置 photo: profile.jpg。勿上传证件或未授权论文全文。
+将个人免冠照上传到此目录，例如 profile.jpg；再修改 data/profile.yml 中 photo: 'assets/profile.jpg'。没有照片时网页自动隐藏图片。

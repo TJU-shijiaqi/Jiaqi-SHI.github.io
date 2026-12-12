@@ -1,82 +1,126 @@
-# 史佳祺个人学术网站 / Jiaqi Shi Academic Website
+# 史佳祺 | Jiaqi Shi — 个人学术网站
 
-**Quarto + GitHub Pages**。没有后台服务器、数据库或简历生成界面。GitHub 仓库是唯一公开内容源；提交到 main 时自动生成两套 Quarto 网站和中英文 PDF/Word CV。仅将已确认允许公开的信息放入此仓库。
+Quarto + GitHub Pages。中文、英文五个页面：主页、科学研究、学术成果、荣誉奖励、个人经历。无后台、无简历界面或简历生成。公开仓库只应保存允许公开的资料。
 
-## 1. 首次上线（GitHub 网页）
+仓库：https://github.com/TJU-shijiaqi/Jiaqi-SHI.github.io
 
-1. 登录 https://github.com/new ，创建公开仓库 `你的GitHub用户名.github.io`（用户名必须完全一致）。如已有同名仓库，请先备份或新建分支，不要覆盖已有站点。
-2. 将 ZIP 解压，上传本目录**里面的文件和目录**至仓库根目录。务必包含 `.github/workflows/publish.yml`（隐藏目录，使用 Git 推送更可靠）。
-3. 打开仓库 **Settings → Pages → Build and deployment → Source → GitHub Actions**。
-4. 打开 **Actions → Build and publish academic website → Run workflow**，选择 main；如果首次提交已触发且成功，可略过。首次安装字体和 LibreOffice 可能较慢。
-5. Actions 成功后，访问 `https://你的用户名.github.io/zh/` 或 `/en/`；根地址默认进入中文版。所有网页的底部编辑链接会根据 GitHub 仓库地址自动生成。读者不能编辑，只有有仓库权限的用户可以提交。
+预期网站：https://tju-shijiaqi.github.io/Jiaqi-SHI.github.io/
 
-### 推荐首次上传：GitHub Desktop
+## 1. 更新已有 GitHub 仓库（不需要改名）
 
-安装 https://desktop.github.com/ ，登录自己的 GitHub，Clone 新仓库，再将本目录内所有文件复制到 clone 后的仓库文件夹（不要删除原有 `.git` 文件夹）。在 Desktop 确认变更、Commit to main、Push origin。不要把整个 ZIP 文件作为网页上传。仓库已有 README 时可用本 README 替换；若有其他站点内容先检查差异。
+1. 解压新版 ZIP 到新文件夹。进入解压目录，**选中目录里面的 `assets`、`data`、`scripts`、`README.md`、`requirements.txt` 等，而不是外层文件夹**。在 GitHub 仓库 Code → Add file → Upload files 中拖入这些内容，提交至 main；同名文件使用新版。保留其他已确认的个人资料前请先备份，如已经自行修改 YAML 或上传照片，应将其合并到新版数据中。旧的嵌套工程目录可另行删除；旧数据文件不会被新构建脚本读取。
+2. 将仓库根目录 `.github/workflows/publish.yml` 的内容完整替换为新版 ZIP 内的同名文件（浏览器上传可能遗漏隐藏文件夹）。新版工作流在根目录执行，不应包含 `working-directory: Jiaqi_Quarto_GitHub_Pages`，也不再安装 LibreOffice 或 Word/PDF 依赖。
+3. Settings → Pages → Source 选 GitHub Actions。进入 Actions 检查最新运行；必要时选择 Build and publish academic website → Run workflow → main。两项 build/deploy 均成功才代表已上线。
+4. 网页地址是上述项目网站 URL，保留仓库大小写。以后编辑数据并 Commit changes，自动重新生成全部中英文页面并发布；构建失败时查看日志，前一次成功发布的版本通常保留。
 
-## 2. 日常编辑（不需要安装软件）
+也可使用 GitHub Desktop 克隆仓库、将解压后的内容复制到仓库根目录，检查 Changes 后 Commit to main → Push origin（包含隐藏的 `.github` 工作流）。
 
-网页底部“编辑内容” → GitHub 对应 YAML 文件 → 铅笔 → 修改 → Commit changes。也可直接打开仓库的 `data/`。新提交会触发自动构建，网站和 CV 同步更新；构建失败时先看 Actions 日志，之前已发布的站点不需要手工删除。
+## 2. 编辑入口
+
+各网页底部“编辑内容”链接直达对应 GitHub YAML。源文件的唯一编辑入口是 `data/`；`_work/` 是临时生成的 Quarto 项目，`_site/` 是发布产物，不应编辑或上传。GitHub Actions 自动执行 `python scripts/build.py`，不需要本地安装 Quarto。
 
 | 文件 | 编辑内容 |
-| --- | --- |
-| profile.yml | 姓名、简介、单位、公开邮箱、照片及学术链接 |
-| education.yml | 本科、博士、海外交流等真实教育经历 |
-| publications.yml | 期刊、会议、专利、学术报告、预印本 |
-| news.yml | 近期动态，自定义表述；新增公开论文默认可自动生成动态 |
-| projects.yml | 科研项目、项目号、承担任务 |
-| honors.yml | 奖学金及荣誉 |
+|---|---|
+| profile.yml | 中英文姓名、博士候选人身份、介绍、照片、电子邮箱及学术主页 |
+| research.yml | 科学研究页面的研究方向（独立于期刊论文分类） |
+| publication_categories.yml | 期刊论文研究方向分类及排序 |
+| publications.yml | 论文、预印本、专利、软著、开源软件与数据 |
+| projects.yml | 研究项目及参与角色 |
+| honors.yml | 荣誉称号与奖学金 |
 | competitions.yml | 学科竞赛 |
-| conferences.yml | 学术交流 |
-| services.yml | 学术服务 |
-| activities.yml | 实习、教学、实践等其他经历 |
-| skills.yml | 专业技能 |
-| resources.yml | 已授权公开的软件、数据库、科研资源 |
+| education.yml | 教育经历 |
+| experience.yml | 科研与工作经历 |
+| services.yml | 学术服务与兼职 |
+| news.yml | 手动录入近期动态 |
 
-### 个人资料
+空分类不渲染；无信息的一级页面仍保留导航。中英文共用一套数据，`zh`、`en` 分别填写，缺少翻译时回退到另一语言。所有时间建议用引号包裹，格式 `YYYY.MM` 或 `YYYY`。列表为空时为 `[]`，首次添加条目须删除 `[]` 后再填写列表。每次更新请核实真实信息。
 
-`profile.yml` 中的中英文简介分别编辑。照片上传到 `assets/`（如 `profile.jpg`），把 `photo: ''` 改为 `photo: profile.jpg`。邮箱和学术链接填写真实信息；留空字段不会显示。GitHub Actions 自动识别仓库，无需填写 repository；本地预览时可填 `owner/repo` 生成编辑链接。
+## 3. 个人资料及照片
 
-### 增加一项获奖、竞赛或项目
+编辑 `data/profile.yml`：
 
-将对应空文件中的 `[]` 替换成如下结构（示例文字不要原样公开）：
+```yaml
+email: ''          # 填写实际电子邮箱，不加 mailto:
+photo: ''          # 例如 assets/profile.jpg
+scholar: ''        # 完整 https:// 链接
+orcid: ''          # 完整 https://orcid.org/... 链接
+researchgate: ''   # 完整 https:// 链接
+github: 'https://github.com/TJU-shijiaqi'
+```
+
+照片先上传至 assets/profile.jpg，再填写 `photo: 'assets/profile.jpg'`。未填写的邮箱、照片、学者主页不会显示。中英文简介由 bio 字段维护，可直接写 Markdown 学校链接。
+
+## 4. 期刊论文研究方向（自行调整）
+
+编辑 `data/publication_categories.yml`，每条分类包含唯一 id 和双语标题。分类顺序就是显示顺序，例如新增：
+
+```yaml
+- id: computational_mechanics
+  title:
+    zh: 计算力学与智能本构
+    en: Computational Mechanics and Intelligent Constitutive Modeling
+```
+
+然后到 `data/publications.yml` 中将对应论文的 `category` 改为 `computational_mechanics`。可以自由新增、重命名、调整顺序或归类。删除分类前先将其关联论文移至其他分类。无论文分类自动隐藏。论文类别内按年份倒序排列。
+
+每篇论文的结构示例（仅示意，不是履历）：
+
+```yaml
+- id: example2027
+  type: journal
+  category: computational_mechanics
+  year: 2027
+  title:
+    zh: 'Paper title'
+    en: 'Paper title'
+  authors:
+    zh: ['Shi, J.', 'Author, A.']
+    en: ['Shi, J.', 'Author, A.']
+  self_index: 0
+  venue:
+    zh: 'Journal name'
+    en: 'Journal name'
+  volume: ''
+  pages: ''
+  doi: ''
+  status: published
+  language: en
+  pdf: ''
+  code: ''
+  data: ''
+```
+
+`self_index` 从0起算，代表本人姓名在作者列表中的位置；填 -1 不加粗。`doi` 手动填写，支持纯 DOI 或 https://doi.org/ 链接，空白则隐藏。`pdf` 可使用合法公开的全文链接或 `papers/filename.pdf`，先上传相应文件。`status` 论文支持 published/accepted/preprint；不要将未公开在审论文上传到公开仓库。`type` 支持 journal、conference、preprint、patent、software、resource。非论文记录可使用 title、year、number、authors（可选）、detail、status（可选）、url 等字段。`news: false` 可禁止某条论文生成近期动态；`publication_date` 可填写年月。若在 news.yml 通过 `publication: 论文id` 手动写动态，则不再自动生成重复动态。
+
+## 5. 项目、奖项和经历
+
+以下仅为填写格式，实际数据请自行提供。通用字段：`title: {zh: ..., en: ...}`、`detail: {zh: ..., en: ...}`；也可使用 start/end、date、agency、number、role、rank、contribution。项目的 type 选择 vertical（纵向）、engineering（重大工程）、industry（产学研）、international（国际）、student（学生科研）。荣誉的 type 选择 title（荣誉称号）或 scholarship（奖学金）。竞赛 level 选择 national（国家级）、provincial（省部级）、university（校级）、other（其他）。荣誉、奖学金、竞赛用 `featured: true` 同步到主页，`news: true` 同步至近期动态。学术服务默认同步到首页，`featured: false` 可取消首页展示。
 
 ```yaml
 - date: '2026.12'
+  type: scholarship
   title:
-    zh: '中文名称'
-    en: 'English name'
+    zh: '奖学金名称'
+    en: 'Scholarship name'
   detail:
-    zh: '获奖等级、本人角色或实际工作'
-    en: 'Award level, role or contribution'
-  featured: false
+    zh: '授予单位'
+    en: 'Awarding institution'
+  featured: true
+  news: true
 ```
 
-也可以用 `start: '2024.09'`、`end: '2026.06'` 代替 date。featured 设为 true 时，荣誉或学术服务可以在首页精选展示。空类别自动省略，完整条目进入个人履历和 CV。尚无项目时项目页只显示简单说明。
+## 6. 本地校验（可选）
 
-### 学术成果
-
-参考 `publications.yml` 两条已录入论文复制新条目。`id` 必须唯一，`self_index: 0` 表示第一位作者是本人；`-1` 表示不加粗。`type` 支持 journal/conference/preprint/patent/report；`status` 仅允许 published/accepted/preprint。`featured: true` 显示在主页。`publication_date: '2026.04'` 可指定动态日期（否则用年份），`news: false` 禁用该论文自动动态。可填写合法开放 PDF、代码和数据的完整 HTTPS 链接。不要上传未经授权的出版社全文。中英文作者列表和题名采用期刊原文，中文论文英文版注明 in Chinese。
-
-### 可选 DOI 辅助（本地命令，不是生成界面）
-
-安装 Python 3.11 后执行 `pip install -r requirements.txt`，再执行 `python scripts/doi.py 10.1016/j.engstruct.2026.122336`。需要联网访问 Crossref；终端输出 YAML 草稿，不自动修改仓库。核实后复制到论文文件。
-
-## 3. 本地预览（非必需）
-
-安装 Python 3.11、Quarto CLI (https://quarto.org/docs/get-started/)、LibreOffice 及 Noto Sans CJK SC 字体。Windows 将 LibreOffice 的 program 目录加入 PATH（或使用 GitHub Actions，不需本地安装）。
+安装 Python 3.11 和 Quarto CLI 后，在工程根目录执行：
 
 ```bash
 python -m pip install -r requirements.txt
+python scripts/build.py --prepare-only
 python scripts/build.py
-python -m http.server 8000 --directory _site
 ```
 
-访问 `http://127.0.0.1:8000/zh/`。`python scripts/build.py --prepare-only` 可仅检查数据并生成临时 QMD 文件。**不要编辑 `_work/` 和 `_site/` 里的生成文件**，改动会在下次构建时覆盖。样式维护在 `assets/style.css`，构建逻辑在 `scripts/build.py`。不需要预装 Quarto 的本地环境也可以依靠 GitHub Actions 自动构建。
+第一条脚本仅校验数据并生成10个 QMD 页面，第二条实际渲染。发布目录为 `_site/`。GitHub 自动构建采用同一脚本。
 
-## 4. 公开信息与维护边界
+## 7. 初始信息与限制
 
-- 本仓库中的所有文件以及 Git 历史均公开，不能录入在审论文、个人证件、项目保密资料、未公开数据。私有履历保存在另一个本地目录或私人仓库。初始包仅迁移公开资料，未迁移原系统私有记录。
-- 初始两篇论文已根据期刊公开信息补齐作者、题名、DOI；本人本科成绩与排名沿用上一版本，教育起止年月未核实，暂留空。请上线前核对本人资料。
-- GitHub 用户名不预设，真实仓库地址由 GitHub 环境自动获取。没有账号密码或 token 需要写入项目。首次启用 Pages 仍需本人操作。
-- 当前交付为源代码工程：已本地校验 YAML、生成双语 QMD、生成 PDF/DOCX 并检查排版；本地缺少 Quarto CLI 且无法联网安装，未执行真正的 Quarto HTML 渲染或 GitHub Actions 云端部署。首次上线后请检查 Actions 日志及两种语言的链接。DOI 辅助脚本也尚未做在线执行验证。
+现有两篇论文引文沿用上一版，DOI 按本人要求清空。个人学术账号、照片、教育起止时间、项目、竞赛、荣誉和学术服务请本人补充。研究方向为此前确认方案。身份按本人要求写为博士候选人 / Ph.D. Candidate。新版已完成 Python 数据校验与 QMD 生成测试；当前环境无 Quarto CLI，因此尚未实际渲染 HTML 或在 GitHub 部署验证。
