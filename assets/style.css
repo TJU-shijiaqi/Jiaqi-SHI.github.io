@@ -2,7 +2,7 @@
 body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.7}
 .navbar{background:#fff!important;border-bottom:1px solid #e2e5e8}.navbar .nav-link{color:#273b4a!important}.navbar .nav-link.active{font-weight:600;color:#245d82!important}.navbar .navbar-nav.navbar-nav-scroll{flex-wrap:wrap}.navbar .navbar-collapse{justify-content:flex-end}
 #quarto-content{padding-top:1rem}h1{font-size:2rem;font-weight:650}h2{font-size:1.4rem;font-weight:600;margin-top:1.8rem;border-bottom:1px solid #e1e5e8;padding-bottom:.35rem}h3{font-size:1.1rem;font-weight:600;margin-top:1.2rem}a{text-decoration:none}a:hover{text-decoration:underline}
-.home-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px;max-width:1180px;margin:24px auto 0;align-items:start}.profile-side{font-size:.94rem;overflow-wrap:anywhere}.profile-side img,.profile-photo-placeholder{display:block;width:100%;max-width:210px;aspect-ratio:1;object-fit:cover;border-radius:2px}.profile-photo-placeholder{background:#f5f6f7;border:1px solid #e2e5e8}.profile-side p{margin-bottom:.6rem}.home-body h2{margin-top:1.6rem}.home-body h2:first-child,.home-body>section:first-child>h2:first-child{margin-top:0}body:has(.home-grid) #title-block-header{display:none}.home-body h2{scroll-margin-top:90px}li{padding-bottom:.28rem}#TOC{font-size:.9rem}.nav-footer{border-top:1px solid #e1e5e8;color:#66717a;font-size:.85rem}
+.home-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px;max-width:1040px;margin:24px auto 0;align-items:start}.profile-side{font-size:.94rem;overflow-wrap:anywhere}.profile-side img,.profile-photo-placeholder{display:block;max-width:100%;border-radius:2px}.profile-photo-placeholder{width:100%;max-width:200px;aspect-ratio:3/4;background:#f5f6f7;border:1px solid #e2e5e8}.profile-side p{margin-bottom:.6rem}.home-body h2{margin-top:1.6rem}.home-body h2:first-child,.home-body>section:first-child>h2:first-child{margin-top:0}body:has(.home-grid) #title-block-header{display:none}.home-body h2{scroll-margin-top:90px}li{padding-bottom:.28rem}#TOC{font-size:.9rem}.nav-footer{border-top:1px solid #e1e5e8;color:#66717a;font-size:.85rem}
 @media(max-width:1100px){.home-grid{grid-template-columns:180px minmax(0,1fr);gap:24px}}
 @media(max-width:900px){.home-grid{grid-template-columns:165px minmax(0,1fr);gap:24px}.home-body{grid-column:2;grid-row:2}.profile-side{grid-column:1;grid-row:1 / span 2}}
 @media(max-width:620px){.home-grid{grid-template-columns:1fr;gap:20px;margin-top:12px}.profile-side{grid-column:1;grid-row:1}.home-body{grid-column:1;grid-row:3}.profile-side img,.profile-photo-placeholder{max-width:155px}.profile-side{border-bottom:1px solid #e1e5e8;padding-bottom:12px}body{font-size:15px}h1{font-size:1.7rem}}
@@ -12,3 +12,77 @@ body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Microsof
 /* Home has no outline; retain the two-column profile and content layout. */
 @media(max-width:900px){.home-body{grid-column:2;grid-row:1}.profile-side{grid-column:1;grid-row:1}}
 @media(max-width:620px){.home-body{grid-column:1;grid-row:2}.profile-side{grid-column:1;grid-row:1}}
+
+
+/* V5.3: natural photograph proportions and centered academic page layout. */
+.profile-side img.profile-photo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 200px);
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  margin: 0;
+  image-rendering: auto;
+}
+/* No automatic figure caption under a profile photo, including legacy markup. */
+.profile-side figcaption, .profile-side .figure-caption { display: none !important; }
+.profile-side figure { margin: 0; }
+.profile-name { font-size: 1.65rem; font-weight: 700; }
+
+/* Full-width Quarto home container; center the inner two-column reading area. */
+body:has(.home-grid) #quarto-content {
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 1rem 24px 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+body:has(.home-grid) main#quarto-document-content {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+}
+.home-grid { width: 100%; max-width: 1040px; margin: 24px auto 0; }
+.home-body { min-width: 0; }
+
+/* On desktop, center the article and its outline as one group.
+   The explicit gap moves the outline away from the main text. */
+@media (min-width: 992px) {
+  #quarto-content:has(> #quarto-margin-sidebar):not(:has(.home-grid)) {
+    display: grid;
+    grid-template-columns: minmax(0, 820px) minmax(0, 210px);
+    grid-template-rows: auto;
+    column-gap: 64px;
+    width: 100%;
+    max-width: 1158px;
+    padding: 1rem 32px 0;
+    margin-inline: auto;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: start;
+  }
+  #quarto-content:has(> #quarto-margin-sidebar):not(:has(.home-grid)) > main#quarto-document-content {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin-inline: 0;
+  }
+  #quarto-content:not(:has(.home-grid)) > #quarto-margin-sidebar {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 620px) {
+  body:has(.home-grid) #quarto-content { padding-inline: 18px; }
+  .home-grid { margin-top: 12px; }
+  .profile-side img.profile-photo { max-width: min(100%, 155px); }
+}

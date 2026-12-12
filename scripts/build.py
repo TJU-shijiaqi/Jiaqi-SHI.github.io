@@ -130,7 +130,9 @@ def news(l):
             if r.get('news') is True:rr.append(r)
     return sorted(rr,key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
 def home(l):
-    photo='!['+md(loc(P['name'],l))+']('+url(P['photo'])+')' if P.get('photo') else '<div class="profile-photo-placeholder" role="img" aria-label="'+('个人照片' if l=='zh' else 'Profile photo')+'"></div>'
+    # An HTML image deliberately avoids Pandoc/Quarto implicit figure captions.
+    photo_alt = '个人免冠照' if l=='zh' else 'Profile photograph'
+    photo = ('<img class="profile-photo" src="'+html.escape(url(P['photo']),quote=True)+'" alt="'+photo_alt+'" decoding="async">') if P.get('photo') else '<div class="profile-photo-placeholder" role="img" aria-label="'+photo_alt+'"></div>'
     side='\n\n'.join([photo,'::: {.profile-name}\n'+b(loc(P['name'],l))+'\n:::',md(loc(P['position'],l)),link(loc(P['institution'],l),P['institution_url']) if P.get('institution_url') else md(loc(P['institution'],l)), '\n\n'.join(profiles(l,True))])
     featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
     bio_label='个人简介' if l=='zh' else 'About'
