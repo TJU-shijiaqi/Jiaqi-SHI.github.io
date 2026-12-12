@@ -1,7 +1,7 @@
 """Build a bilingual Quarto academic website from public YAML files."""
 from pathlib import Path
 import argparse, os, re, shutil, subprocess, html
-from urllib.parse import urlsplit, quote
+from urllib.parse import urlsplit
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,14 +11,12 @@ FILES = ['profile','research','publication_categories','publications','projects'
 D = {k: yaml.safe_load((ROOT/'data'/f'{k}.yml').read_text(encoding='utf-8')) for k in FILES}
 P = D['profile']
 REPO = os.environ.get('GITHUB_REPOSITORY') or P['repository']
-BRANCH = os.environ.get('GITHUB_REF_NAME','main')
 L = {'zh': ['主页','科学研究','学术成果','荣誉奖励','个人经历'], 'en': ['Home','Research','Publications','Honors & Awards','Experience']}
 LABEL = {l: dict(zip(NAV,v)) for l,v in L.items()}
 LABEL['zh'].update(profile='个人资料',publication_categories='论文研究方向分类',projects='研究项目',education='教育经历',services='学术服务与兼职',news='近期动态',competitions='学科竞赛',journal='期刊论文',conference='会议论文',preprint='预印本',patent='发明专利',software='软件著作权',resource='开源软件与科研数据',accepted='已录用',published='已发表',released='已公开',awarded='已授权',applied='已申请',title='荣誉称号',scholarship='奖学金',work='科研与工作经历',direction='研究方向',vertical='纵向科研项目',engineering='重大工程关键技术研究项目',industry='企业产学研合作项目',international='国际合作研究项目',student='学生科研与创新项目',national='国家级竞赛',provincial='省部级竞赛',university='校级竞赛',other='其他竞赛')
 LABEL['en'].update(profile='Profile',publication_categories='Publication categories',projects='Research Projects',education='Education',services='Academic Services & Appointments',news='Recent News',competitions='Academic Competitions',journal='Journal Articles',conference='Conference Papers',preprint='Preprints',patent='Patents',software='Software Copyrights',resource='Open-source Software & Research Data',accepted='Accepted',published='Published',released='Released',awarded='Granted',applied='Filed',title='Honors & Distinctions',scholarship='Scholarships',work='Research & Professional Experience',direction='Research Interests',vertical='Funded Research Projects',engineering='Major Engineering Projects',industry='Industry–University Collaboration',international='International Research Collaboration',student='Student Research & Innovation Projects',national='National Competitions',provincial='Provincial Competitions',university='University Competitions',other='Other Competitions')
 PUB_TYPES=['journal','conference','preprint','patent','software','resource']
 PROJ_TYPES=['vertical','engineering','industry','international','student']
-EDIT={'index':['profile','news','education','honors','competitions','services'], 'research':['research','projects'], 'publications':['publication_categories','publications','profile'], 'honors':['honors','competitions'], 'experience':['education','experience','services']}
 
 def loc(v,l):
     return (v.get(l) or v.get('en') or v.get('zh') or '') if isinstance(v,dict) else (v if v is not None else '')
@@ -82,9 +80,12 @@ def validate():
 
 def profiles(l,home=False):
     result=[]
-    if home and P.get('email'):result.append(link('电子邮箱：'+P['email'] if l=='zh' else 'Email: '+P['email'],'mailto:'+P['email']))
-    for k,t in [('github','GitHub'),('scholar','谷歌学术' if l=='zh' else 'Google Scholar'),('orcid','ORCID'),('researchgate','ResearchGate')]:
-        if P.get(k) and (home or k!='github'):result.append(link(t,P[k]))
+    if home:
+        label='电子邮箱' if l=='zh' else 'Email'
+        address=str(P.get('email') or '').strip()
+        result.append(md(label)+('：' if l=='zh' else ': ')+(link(address,'mailto:'+address) if address else ''))
+    for k,t in [('scholar','谷歌学术' if l=='zh' else 'Google Scholar'),('orcid','ORCID'),('researchgate','ResearchGate')]:
+        result.append(link(t,P[k]) if P.get(k) else md(t))
     return result
 
 def publication(r,l):
@@ -111,12 +112,11 @@ def entry(r,l):
         v=loc(r.get(k),l)
         if v:parts.append(md(v))
     return '　'.join(parts)
-def block(title, rr, l,level=2,renderer=entry,ordered=False):
-    if not rr:return ''
-    return '\n\n'+'#'*level+' '+md(title)+'\n\n'+'\n\n'.join(('1. ' if ordered else '- ')+renderer(r,l) for r in rr)+'\n'
+def block(title, rr, l,level=2,renderer=entry,ordered=False,anchor=None):
+    heading='\n\n'+'#'*level+' '+md(title)+(f' {{#{anchor}}}' if anchor else '')+'\n\n'
+    return heading+('\n\n'.join(('1. ' if ordered else '- ')+renderer(r,l) for r in rr) if rr else '&nbsp;')+'\n'
 def group(title,groups,l):
-    content=''.join(groups)
-    return '\n\n## '+md(title)+'\n'+content if content else ''
+    return '\n\n## '+md(title)+'\n'+(''.join(groups) or '\n&nbsp;\n')
 def news(l):
     rr=list(D['news']); linked={r.get('publication') for r in rr}
     for r in D['publications']:
@@ -128,30 +128,31 @@ def news(l):
         for r in D[k]:
             if r.get('news') is True:rr.append(r)
     return sorted(rr,key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
-def edit(l,k):
-    base=f'https://github.com/{REPO}/edit/{quote(BRANCH,safe="")}/data/'
-    vals=[link(lab(l,x),base+x+'.yml') for x in EDIT[k]]
-    return '\n\n::: {.page-tools}\n\n'+('编辑内容：' if l=='zh' else 'Edit content: ' )+' · '.join(vals)+' · '+link('反馈问题' if l=='zh' else 'Report an issue',f'https://github.com/{REPO}/issues/new')+'\n\n:::\n'
 def home(l):
-    photo='!['+md(loc(P['name'],l))+']('+url(P['photo'])+')' if P.get('photo') else ''
-    side='\n\n'.join(filter(None,[photo,'::: {.person-name}\n\n'+b(loc(P['name'],l))+'\n\n:::',md(loc(P['position'],l)),link(loc(P['institution'],l),P['institution_url']) if P.get('institution_url') else md(loc(P['institution'],l)), '\n\n'.join(profiles(l,True))]))
+    photo='!['+md(loc(P['name'],l))+']('+url(P['photo'])+')' if P.get('photo') else '<div class="profile-photo-placeholder" role="img" aria-label="'+('个人照片' if l=='zh' else 'Profile photo')+'"></div>'
+    side='\n\n'.join([photo,md(loc(P['position'],l)),link(loc(P['institution'],l),P['institution_url']) if P.get('institution_url') else md(loc(P['institution'],l)), '\n\n'.join(profiles(l,True))])
     featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
-    main=loc(P['bio'],l)+block(lab(l,'news'),news(l),l)+block(lab(l,'education'),rows('education'),l)+block('荣誉与奖项' if l=='zh' else 'Selected Honors & Awards',featured,l)+block('学术服务' if l=='zh' else 'Academic Service',[r for r in rows('services') if r.get('featured',True)][:8],l)
-    return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n:::::\n'
+    bio_label='个人简介' if l=='zh' else 'About'
+    sections=[(lab(l,'news'),'recent-news',news(l)),(lab(l,'education'),'education',rows('education')),('荣誉与奖项' if l=='zh' else 'Honors & Awards','honors-awards',featured),('学术服务' if l=='zh' else 'Academic Service','academic-service',[r for r in rows('services') if r.get('featured',True)][:8])]
+    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a) for t,a,rr in sections)
+    toc=[(bio_label,'about')]+[(t,a) for t,a,_ in sections]
+    toc_title='该页面内容' if l=='zh' else 'On this page'
+    toc_html='<nav class="home-toc" aria-label="'+toc_title+'"><div class="home-toc-title">'+toc_title+'</div><ul>'+''.join('<li><a href="#'+a+'">'+html.escape(t)+'</a></li>' for t,a in toc)+'</ul></nav>'
+    return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n'+toc_html+'\n\n:::::\n'
 def page(k,l):
     if k=='index':body=home(l)
     elif k=='research':
-        body=block(lab(l,'direction'),D['research'],l,ordered=True)+group(lab(l,'projects'),[block(lab(l,t),[r for r in rows('projects') if r['type']==t],l,3,ordered=True) for t in PROJ_TYPES],l)
+        body=block(lab(l,'direction'),D['research'],l,ordered=True)+''.join(block(lab(l,t),[r for r in rows('projects') if r['type']==t],l,ordered=True) for t in PROJ_TYPES)
     elif k=='publications':
-        pl=profiles(l); body=(('学者主页：' if l=='zh' else 'Scholar profiles: ')+' · '.join(pl)+'\n\n') if pl else ''
+        body=('学者主页：' if l=='zh' else 'Scholar profiles: ')+' · '.join(profiles(l))+'\n\n'
         body+=group(lab(l,'journal'),[block(loc(c['title'],l),[r for r in rows('publications') if r['type']=='journal' and r['category']==c['id']],l,3,publication) for c in D['publication_categories']],l)
         for t in PUB_TYPES[1:]:body+=block(lab(l,t),[r for r in rows('publications') if r['type']==t],l,renderer=publication)
     elif k=='honors':
         body=''.join(block(lab(l,t),[r for r in rows('honors') if r['type']==t],l) for t in ('title','scholarship'))
-        body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3) for t in ('national','provincial','university','other')],l)
+        body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3) for t in ('national','provincial','university','other') if any(r['level']==t for r in D['competitions'])],l)
     else:body=block(lab(l,'education'),rows('education'),l)+block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
     meta={'title':loc(P['name'],l) if k=='index' else lab(l,k),'toc':k!='index','page-layout':'full' if k=='index' else 'article'}
-    return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+edit(l,k)+'\n'
+    return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+'\n'
 def prepare():
     if WORK.exists():shutil.rmtree(WORK)
     WORK.mkdir()
@@ -164,7 +165,7 @@ def prepare():
         # JS changes the language link to the corresponding page, not only the other home.
         script=f'''<script>document.addEventListener('DOMContentLoaded',function(){{const a=[...document.querySelectorAll('.navbar a')].find(x=>x.textContent.trim()==={switch!r});if(a){{const page=location.pathname.split('/').pop()||'index.html';a.setAttribute('href','../{other}/'+page);}}}});</script>'''
         (base/'switch.html').write_text(script,encoding='utf-8')
-        cfg={'project':{'type':'website','output-dir':'_site','render':[k+'.qmd' for k in NAV],'resources':[x+'/' for x in ('assets','papers') if (base/x).exists()]},'lang':'zh-CN' if l=='zh' else 'en','website':{'title':loc(P['name'],l),'search':True,'navbar':{'background':'light','left':[{'text':lab(l,k),'href':k+'.qmd'} for k in NAV],'right':[{'text':switch,'href':'../'+other+'/index.html'}]},'page-footer':{'left':'© '+loc(P['name'],l),'right':('使用 [Quarto](https://quarto.org/) 构建' if l=='zh' else 'Built with [Quarto](https://quarto.org/)')}},'format':{'html':{'theme':'cosmo','css':'assets/style.css','toc':True,'toc-depth':3,'toc-location':'right','toc-title':'该页面内容' if l=='zh' else 'On this page','smooth-scroll':True,'include-after-body':'switch.html','grid':{'body-width':'850px','margin-width':'220px'}}}}
+        cfg={'project':{'type':'website','output-dir':'_site','render':[k+'.qmd' for k in NAV],'resources':[x+'/' for x in ('assets','papers') if (base/x).exists()]},'lang':'zh-CN' if l=='zh' else 'en','website':{'title':loc(P['name'],l),'search':True,'navbar':{'title':False,'background':'light','right':[{'text':lab(l,k),'href':k+'.qmd'} for k in NAV]+[{'text':switch,'href':'../'+other+'/index.html'}]},'page-footer':{'left':'© '+loc(P['name'],l),'right':('使用 [Quarto](https://quarto.org/) 构建' if l=='zh' else 'Built with [Quarto](https://quarto.org/)')}},'format':{'html':{'theme':'cosmo','css':'assets/style.css','toc':True,'toc-depth':3,'toc-location':'right','toc-title':'该页面内容' if l=='zh' else 'On this page','smooth-scroll':True,'include-after-body':'switch.html','grid':{'body-width':'850px','margin-width':'220px'}}}}
         (base/'_quarto.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False),encoding='utf-8')
         for k in NAV:(base/(k+'.qmd')).write_text(page(k,l),encoding='utf-8')
 def build():
