@@ -204,12 +204,33 @@ def news(l):
     for r in D['publications']:
         if r['type'] not in ('journal','conference') or r['status'] not in ('published','accepted') or r['id'] in linked or r.get('news',True) is False:continue
         t=loc(r['title'],l);v=loc(r['venue'],l)
-        text=(f'论文“{t}”发表于 {v}。' if r['status']=='published' else f'论文“{t}”被 {v} 接收。') if l=='zh' else f'{lab(l,r["status"])}: {t}, {v}.'
+        text=(f'论文 “{t}” 发表于 {v}。' if r['status']=='published' else f'论文 “{t}” 被 {v} 接收。') if l=='zh' else (f'Paper “{t}” was published in {v}.' if r['status']=='published' else f'Paper “{t}” was accepted by {v}.')
         rr.append({'date':str(r.get('publication_date') or r['year']),'title':{l:text},'publication':r['id']})
     for k in ('honors','competitions'):
         for r in D[k]:
             if r.get('news') is True:rr.append(r)
     return sorted(rr,key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
+def news_entry(r,l):
+    # Keep full dates for sorting; display only the year on the home page.
+    full_date=date(r,l)
+    match=re.match(r'^\d{4}',full_date)
+    parts=[b(match.group() if match else full_date)] if full_date else []
+    text=loc(r['title'],l)
+    paper=next((p for p in D['publications'] if p['id']==r.get('publication')),None)
+    venue=loc(paper.get('venue'),l) if paper else ''
+    target=('https://doi.org/'+doi(paper) if doi(paper) else paper.get('url')) if paper else ''
+    if venue and venue in text:
+        # The final occurrence is the venue in the citation, not a word in the title.
+        before, _, after=text.rpartition(venue)
+        styled=(f'[*{md(venue)}*](<{url(target)}>)' + '{.news-venue style="color: #28465c !important; font-style: italic !important; font-weight: normal;"}') if target else '*'+md(venue)+'*'
+        parts.append(md(before)+styled+md(after))
+    else:
+        parts.append(md(text))
+    for k in ('agency','number','detail','role','rank','contribution'):
+        v=loc(r.get(k),l)
+        if v:parts.append(linked_detail(r,l) if k=='detail' and r.get('detail_links') else md(v))
+    return '　'.join(parts)
+
 def home(l):
     # An HTML image deliberately avoids Pandoc/Quarto implicit figure captions.
     photo_alt = '个人免冠照' if l=='zh' else 'Profile photograph'
@@ -218,7 +239,7 @@ def home(l):
     featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
     bio_label='个人简介' if l=='zh' else 'About'
     sections=[(lab(l,'news'),'recent-news',news(l)),(lab(l,'education'),'education',rows('education')),('荣誉与奖项' if l=='zh' else 'Honors & Awards','honors-awards',featured),('学术服务' if l=='zh' else 'Academic Service','academic-service',[r for r in rows('services') if r.get('featured',True)][:8])]
-    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else entry) for t,a,rr in sections)
+    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else news_entry if a=='recent-news' else entry) for t,a,rr in sections)
     return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n:::::\n'
 
 def page(k,l):
