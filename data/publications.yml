@@ -103,6 +103,7 @@
   pdf_access_url: https://link.springer.com/chapter/10.1007/978-3-031-96732-0_98
 - id: shi_ur_calibration
   type: journal
+  year: 2026
   category: constitutive
   title:
     zh: Knowledge-guided surrogate-assisted inverse calibration of cyclic plasticity models for structural steels
@@ -133,6 +134,7 @@
   news: false
 - id: shi_ur_deepep
   type: journal
+  year: 2026
   category: constitutive
   title:
     zh: 'DeepEP: A material-conditioned deep learning constitutive framework for multiaxial elastoplastic response
@@ -165,6 +167,7 @@
   news: false
 - id: shi_ur_multiview
   type: journal
+  year: 2026
   category: constitutive
   title:
     zh: Multi-view material representation learning for adaptive and transferable uniaxial constitutive modeling
