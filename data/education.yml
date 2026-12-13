@@ -1,32 +1,20 @@
 - start: '2024.09'
   end: 'Present'
   title:
-    zh: '[同济大学](https://www.tongji.edu.cn/)，中国'
-    en: '[Tongji University](https://www.tongji.edu.cn/), China'
+    zh: 博士研究生（直博），建筑工程系，同济大学，中国
+    en: Ph.D. Candidate (Direct Ph.D. Program), Department of Structural Engineering, Tongji University, China
   detail:
-    zh: |
-      **博士研究生（直博）**
-
-      土木工程学院，建筑工程系
-    en: |
-      **Ph.D. Candidate (Direct Ph.D. Program)**
-
-      Department of Structural Engineering, College of Civil Engineering
+    zh: ''
+    en: ''
 
 - start: '2020.09'
   end: '2024.06'
   title:
-    zh: '[重庆大学](https://www.cqu.edu.cn/)，中国'
-    en: '[Chongqing University](https://www.cqu.edu.cn/), China'
+    zh: 工学学士，土木工程学院，重庆大学，中国
+    en: Bachelor of Engineering (B.Eng.), School of Civil Engineering, Chongqing University, China
   detail:
-    zh: |
-      **工学学士**
-
-      土木工程学院
-    en: |
-      **Bachelor of Engineering (B.Eng.)**
-
-      School of Civil Engineering
+    zh: ''
+    en: ''
 
 - start: '2017.09'
   end: '2020.07'
