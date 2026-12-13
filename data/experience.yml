@@ -67,8 +67,8 @@
       zh: ICCES 2025
       en: ICCES 2025
     url: https://link.springer.com/chapter/10.1007/978-3-031-96732-0_98
-- start: '2022.07'
-  end: '2023.06'
+- start: '2022.06'
+  end: '2023.05'
   title:
     zh: 地面光伏板群风荷载的数值模拟研究
     en: Numerical Simulation of Wind Loads on Ground-Mounted Photovoltaic Arrays
@@ -76,8 +76,8 @@
     zh: 重庆大学土木工程学院
     en: School of Civil Engineering, Chongqing University
   detail:
-    zh: 重庆市科研训练项目，研究平地及山地光伏板群风荷载分布规律与体型系数，项目获优秀结题。
-    en: Chongqing municipal research training project on wind load distributions and shape coefficients of photovoltaic arrays over flat and mountainous terrain. The project received an Excellent rating upon completion.
+    zh: 重庆市大学生创新训练项目，研究平地及山地光伏板群风荷载分布规律与体型系数，项目获优秀结题。
+    en: Chongqing Municipal Undergraduate Innovation Training Program on wind load distributions and shape coefficients of photovoltaic arrays over flat and mountainous terrain. The project received an Excellent rating upon completion.
 - start: '2021.09'
   end: '2022.06'
   title:
@@ -89,3 +89,14 @@
   detail:
     zh: 重庆市大学生创新创业项目，研究基于高压水射流技术的绿色低碳建筑破拆方法及智能机器人，项目获优秀结题。
     en: Chongqing municipal student innovation and entrepreneurship project on green and low-carbon building demolition using high-pressure water jets and intelligent robotics. The project received an Excellent rating upon completion.
+- start: '2021.06'
+  end: '2022.05'
+  title:
+    zh: 三维Kagome点阵夹芯板有效性能的仿真数值模拟与实验研究
+    en: Numerical Simulation and Experimental Investigation of the Effective Properties of Three-Dimensional Kagome Lattice Sandwich Panels
+  agency:
+    zh: 重庆大学土木工程学院
+    en: School of Civil Engineering, Chongqing University
+  detail:
+    zh: 重庆市大学生创新训练项目，研究三维Kagome点阵夹芯板的有效性能，项目获优秀结题。
+    en: Chongqing Municipal Undergraduate Innovation Training Program on the effective properties of three-dimensional Kagome lattice sandwich panels. The project received an Excellent rating upon completion.

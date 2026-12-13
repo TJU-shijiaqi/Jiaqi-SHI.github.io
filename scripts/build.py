@@ -177,6 +177,10 @@ def entry(r,l):
 def education_entry(r,l):
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
 
+def project_entry(r,l):
+    # Plain text for project entries only; keep the numbered list.
+    return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),*(loc(r.get(k),l) for k in ('agency','number','detail','role','rank','contribution'))) if v)
+
 def experience_block(title, rr, l):
     # A real unordered list: one bullet per experience, optional second paragraph.
     heading='\n\n## '+md(title)+'\n\n'
@@ -259,7 +263,7 @@ def page(k,l):
             if matching or c.get('show_empty',False):body+=block(loc(c['title'],l),matching,l,3,publication)
         if not journals:body+='&nbsp;\n'
         body+=block(lab(l,'conference'),[r for r in rows('publications') if r['type']=='conference'],l,renderer=publication,anchor='conference-papers')
-        body+=block(lab(l,'projects'),rows('projects'),l,ordered=True,anchor='research-projects')
+        body+=block(lab(l,'projects'),rows('projects'),l,renderer=project_entry,ordered=True,anchor='research-projects')
         body+=block(lab(l,'patent'),[r for r in rows('publications') if r['type']=='patent'],l,renderer=publication,anchor='patents')
         body+=block(lab(l,'resource'),[r for r in rows('publications') if r['type']=='resource'],l,renderer=publication,anchor='open-data')
     elif k=='honors':
