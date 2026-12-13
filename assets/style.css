@@ -110,22 +110,35 @@ body:has(.home-grid) main#quarto-document-content {
   .profile-side img.profile-photo, .profile-photo-placeholder { width: 180px; }
 }
 
-/* Research experience: compact two-paragraph entries, scoped to this section. */
-.research-experience { margin: 0 0 1.05rem; text-align: left; }
-.research-experience .experience-meta p { margin: 0; font-weight: 400; }
-.research-experience .experience-meta strong { font-weight: 650; }
-.research-experience .experience-detail p { margin: .22rem 0 0; text-indent: 0; font-weight: 400; }
-.research-experience .experience-detail a.experience-venue,
-.research-experience .experience-detail a.experience-venue:link,
-.research-experience .experience-detail a.experience-venue:visited {
+/* Research experience: one bullet per entry, with compact paragraphs. */
+.research-experience-list > ul {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-inline-start: 1.35em;
+  margin: 0 0 1rem;
+}
+.research-experience-list > ul > li {
+  margin: 0 0 14px;
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+}
+.research-experience-list > ul > li:last-child { margin-bottom: 0; }
+.research-experience-list > ul > li::marker { color: #535b63; font-size: .85em; }
+.research-experience-list > ul > li > p { margin: 0; text-indent: 0; font-weight: 400; }
+.research-experience-list > ul > li > p + p { margin-top: 5px; }
+.research-experience-list > ul > li > p:first-child strong { font-weight: 650; }
+.research-experience-list a.experience-venue,
+.research-experience-list a.experience-venue:link,
+.research-experience-list a.experience-venue:visited {
   color: #28465c !important;
   font-style: italic !important;
   font-weight: 400 !important;
   text-decoration: none;
 }
-.research-experience .experience-detail a.experience-venue em { font-style: italic !important; }
-.research-experience .experience-detail a.experience-venue:hover,
-.research-experience .experience-detail a.experience-venue:focus-visible {
+.research-experience-list a.experience-venue em { font-style: italic !important; }
+.research-experience-list a.experience-venue:hover,
+.research-experience-list a.experience-venue:focus-visible {
   color: #142e42 !important;
   text-decoration: underline;
   text-underline-offset: .15em;
