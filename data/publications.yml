@@ -2,10 +2,10 @@
   type: journal
   year: 2026
   title:
-    zh: Machine-learning assisted prediction of the heat-affected material mechanical
-      properties of Q550GJC high strength steel thick-plate in cruciform welded joints
-    en: Machine-learning assisted prediction of the heat-affected material mechanical
-      properties of Q550GJC high strength steel thick-plate in cruciform welded joints
+    zh: Machine-learning assisted prediction of the heat-affected material mechanical properties of Q550GJC high
+      strength steel thick-plate in cruciform welded joints
+    en: Machine-learning assisted prediction of the heat-affected material mechanical properties of Q550GJC high
+      strength steel thick-plate in cruciform welded joints
   authors:
     zh:
     - Shi, J.
@@ -39,8 +39,7 @@
   year: 2026
   title:
     zh: 基于LSTM的自复位中心支撑钢框架地震响应预测
-    en: Prediction of Seismic Response for Self-Centering Braced Steel Frames Based
-      on LSTM
+    en: Prediction of Seismic Response for Self-Centering Braced Steel Frames Based on LSTM
   authors:
     zh:
     - 史佳祺
@@ -74,10 +73,8 @@
   type: conference
   year: 2026
   title:
-    zh: A LSTM-Based Method for Predicting Seismic Displacement Response of Self-centering
-      Braced Steel Frame Structures
-    en: A LSTM-Based Method for Predicting Seismic Displacement Response of Self-centering
-      Braced Steel Frame Structures
+    zh: A LSTM-Based Method for Predicting Seismic Displacement Response of Self-centering Braced Steel Frame Structures
+    en: A LSTM-Based Method for Predicting Seismic Displacement Response of Self-centering Braced Steel Frame Structures
   authors:
     zh:
     - Shi, J.
@@ -96,12 +93,136 @@
   language: en
   publication_date: 2025.10.22
   detail:
-    zh: Computational and Experimental Simulations in Engineering, Mechanisms and
-      Machine Science, Springer. 2025年5月25–29日，中国长沙。
-    en: Computational and Experimental Simulations in Engineering, Mechanisms and
-      Machine Science, Springer. May 25–29, 2025, Changsha, China.
+    zh: Computational and Experimental Simulations in Engineering, Mechanisms and Machine Science, Springer. 2025年5月25–29日，中国长沙。
+    en: Computational and Experimental Simulations in Engineering, Mechanisms and Machine Science, Springer. May
+      25–29, 2025, Changsha, China.
   pdf: ''
   code: ''
   data: ''
   news: true
   pdf_access_url: https://link.springer.com/chapter/10.1007/978-3-031-96732-0_98
+- id: shi_ur_calibration
+  type: journal
+  category: constitutive
+  title:
+    zh: Knowledge-guided surrogate-assisted inverse calibration of cyclic plasticity models for structural steels
+    en: Knowledge-guided surrogate-assisted inverse calibration of cyclic plasticity models for structural steels
+  authors:
+    zh:
+    - Shi, J.
+    - Wang, W.*
+    - Xie, Z.
+    - Gao, Y.
+    - Wang, S.
+    en:
+    - Shi, J.
+    - Wang, W.*
+    - Xie, Z.
+    - Gao, Y.
+    - Wang, S.
+  self_index: 0
+  venue:
+    zh: Structures
+    en: Structures
+  status: under_review
+  language: en
+  doi: ''
+  pdf: ''
+  code: ''
+  data: ''
+  news: false
+- id: shi_ur_deepep
+  type: journal
+  category: constitutive
+  title:
+    zh: 'DeepEP: A material-conditioned deep learning constitutive framework for multiaxial elastoplastic response
+      reconstruction'
+    en: 'DeepEP: A material-conditioned deep learning constitutive framework for multiaxial elastoplastic response
+      reconstruction'
+  authors:
+    zh:
+    - Shi, J.
+    - Gao, Y.
+    - Wang, W.*
+    - Xie, Z.
+    - Du, M.
+    en:
+    - Shi, J.
+    - Gao, Y.
+    - Wang, W.*
+    - Xie, Z.
+    - Du, M.
+  self_index: 0
+  venue:
+    zh: Advanced Engineering Informatics
+    en: Advanced Engineering Informatics
+  status: under_review
+  language: en
+  doi: ''
+  pdf: ''
+  code: ''
+  data: ''
+  news: false
+- id: shi_ur_multiview
+  type: journal
+  category: constitutive
+  title:
+    zh: Multi-view material representation learning for adaptive and transferable uniaxial constitutive modeling
+      from limited cyclic observations
+    en: Multi-view material representation learning for adaptive and transferable uniaxial constitutive modeling
+      from limited cyclic observations
+  authors:
+    zh:
+    - Shi, J.
+    - Wang, W.*
+    - Gao, Y.
+    - Du, M.
+    - Du, J.
+    - Gao, S.
+    en:
+    - Shi, J.
+    - Wang, W.*
+    - Gao, Y.
+    - Du, M.
+    - Du, J.
+    - Gao, S.
+  self_index: 0
+  venue:
+    zh: Advanced Engineering Informatics
+    en: Advanced Engineering Informatics
+  status: under_review
+  language: en
+  doi: ''
+  pdf: ''
+  code: ''
+  data: ''
+  news: false
+- id: zhao2025isss_pssc
+  type: conference
+  year: 2025
+  title:
+    zh: （论文题名待补充）
+    en: (Paper title to be added)
+  authors:
+    zh:
+    - Zhao, Z.
+    - Shi, J.
+    - Wang, W.*
+    en:
+    - Zhao, Z.
+    - Shi, J.
+    - Wang, W.*
+  self_index: 1
+  venue:
+    zh: ISSS-PSSC 2025
+    en: ISSS-PSSC 2025
+  status: conference_record
+  language: en
+  detail:
+    zh: 2025年11月19–22日，韩国济州岛。
+    en: November 19–22, 2025, Jeju, Korea.
+  doi: ''
+  pdf: ''
+  code: ''
+  data: ''
+  news: false

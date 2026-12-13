@@ -1,16 +1,17 @@
 - id: materials
   title:
-    zh: 钢材力学性能
-    en: Mechanical Properties of Structural Steels
+    zh: 高性能钢结构
+    en: High-Performance Steel Structures
 - id: constitutive
   title:
-    zh: 材料本构建模
-    en: Material Constitutive Modeling
+    zh: 材料智能本构建模
+    en: Intelligent Constitutive Modeling of Materials
 - id: components
   title:
-    zh: 构件非线性建模
-    en: Nonlinear Modeling of Structural Components
+    zh: 构件非线性智能预测
+    en: Intelligent Prediction of Nonlinear Component Responses
+  show_empty: true
 - id: structures
   title:
     zh: 结构抗震与智能计算
-    en: Structural Response and Intelligent Computing
+    en: Structural Seismic Engineering and Intelligent Computing
