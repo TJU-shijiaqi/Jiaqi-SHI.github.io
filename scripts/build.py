@@ -57,10 +57,10 @@ def validate():
         if not i or i in seen:raise ValueError(f'Missing/duplicate publication id: {i}')
         seen.add(i)
         if typ not in PUB_TYPES:raise ValueError(f'Invalid publication type: {i}')
-        if not re.fullmatch(r'\d{4}',str(r.get('year',''))):raise ValueError(f'Invalid publication year: {i}')
+        if (r.get('status')!='under_review' or r.get('year')) and not re.fullmatch(r'\d{4}',str(r.get('year',''))):raise ValueError(f'Invalid publication year: {i}')
         if typ=='journal' and r.get('category') not in ids:raise ValueError(f'Unknown category in {i}; add it to publication_categories.yml')
         if typ in ('journal','conference','preprint'):
-            if r.get('status') not in ('published','accepted','preprint'):raise ValueError(f'Only public papers allowed: {i}')
+            if r.get('status') not in ('published','accepted','preprint') and not (typ=='journal' and r.get('status')=='under_review') and not (typ=='conference' and r.get('status')=='conference_record'):raise ValueError(f'Invalid public paper status: {i}')
             for l in L:
                 a=loc(r.get('authors'),l)
                 if not isinstance(a,list) or not a or not all(isinstance(s,str) and s.strip() for s in a):raise ValueError(f'Invalid authors: {i}')
@@ -121,7 +121,12 @@ def publication(r,l):
                 tail=(volume+' ('+year+')' if volume else year)+(', '+pages if pages else '')
         else:
             tail=year+(', vol. '+volume if volume else '')+(', pp. '+pages if pages else '')
-        s=prefix+md(title)+'. '+('[***'+md(venue)+'***]{.publication-venue}, ' if venue else '')+md(tail)+state+lang+'.'
+        if status=='under_review':
+            s=prefix+md(title)+'. '+('[***'+md(venue)+'***]{.publication-venue} ' if venue else '')+'(Under Review).'+lang
+        elif status=='conference_record':
+            s=prefix+md(title)+'. '+('[***'+md(venue)+'***]{.publication-venue},' if venue else '')
+        else:
+            s=prefix+md(title)+'. '+('[***'+md(venue)+'***]{.publication-venue}, ' if venue else '')+md(tail)+state+lang+'.'
     else:
         s=prefix+md(title)+'. '+(b(venue)+', ' if venue else '')+md(tail)+state+lang+'.'
     details=loc(r.get('detail'),l)
@@ -230,7 +235,7 @@ def page(k,l):
         if uncategorized:body+='\n\n'.join('- '+publication(r,l) for r in uncategorized)+'\n'
         for c in categories:
             matching=[r for r in journals if r['category']==c['id']]
-            if matching:body+=block(loc(c['title'],l),matching,l,3,publication)
+            if matching or c.get('show_empty',False):body+=block(loc(c['title'],l),matching,l,3,publication)
         if not journals:body+='&nbsp;\n'
         body+=block(lab(l,'conference'),[r for r in rows('publications') if r['type']=='conference'],l,renderer=publication,anchor='conference-papers')
         body+=block(lab(l,'projects'),rows('projects'),l,ordered=True,anchor='research-projects')
