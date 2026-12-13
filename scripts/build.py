@@ -120,7 +120,9 @@ def linked_detail(r,l):
     pattern=re.compile('|'.join(re.escape(label) for label in sorted(targets,key=len,reverse=True)))
     parts=[]; pos=0
     for match in pattern.finditer(text):
-        parts.extend((md(text[pos:match.start()]),link(match.group(),targets[match.group()])))
+        label=match.group()
+        venue=f'[*{md(label)}*](<{url(targets[label])}>)' + '{.experience-venue style="color: #28465c; font-style: italic;"}'
+        parts.extend((md(text[pos:match.start()]),venue))
         pos=match.end()
     parts.append(md(text[pos:]))
     return ''.join(parts)
@@ -138,19 +140,19 @@ def education_entry(r,l):
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
 
 def experience_block(title, rr, l):
-    # Dedicated research layout: no list markers and no extra TOC headings.
+    # Compact academic CV: one metadata paragraph, one optional description.
     heading='\n\n## '+md(title)+'\n\n'
     cards=[]
     for r in rr:
-        lines=[]
-        if date(r,l):lines.append('['+md(date(r,l))+']{.text-muted .small}')
-        lines.append(b(loc(r['title'],l)))
+        meta=b(loc(r['title'],l))
+        if date(r,l):meta=md(date(r,l))+'　'+meta
         agency=loc(r.get('agency'),l)
-        if agency:lines.append('['+md(agency)+']{.text-muted .small}')
-        # Two trailing spaces are Pandoc hard line breaks.
-        body='  \n'.join(lines)
-        if loc(r.get('detail'),l):body+='\n\n'+linked_detail(r,l)
-        cards.append('::: {.research-experience .mb-4}\n\n'+body+'\n\n:::')
+        if agency:meta+=('，' if l=='zh' else ', ')+md(agency)
+        meta+=('。' if l=='zh' else '.')
+        body='::: {.experience-meta}\n\n'+meta+'\n\n:::'
+        if loc(r.get('detail'),l):
+            body+='\n\n::: {.experience-detail}\n\n'+linked_detail(r,l)+'\n\n:::'
+        cards.append(':::: {.research-experience}\n\n'+body+'\n\n::::')
     return heading+('\n\n'.join(cards) if cards else '&nbsp;')+'\n'
 
 def block(title, rr, l,level=2,renderer=entry,ordered=False,anchor=None):
