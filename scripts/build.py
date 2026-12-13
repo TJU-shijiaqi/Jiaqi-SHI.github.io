@@ -14,7 +14,7 @@ P = D['profile']
 REPO = os.environ.get('GITHUB_REPOSITORY') or P['repository']
 L = {'zh': ['主页','个人经历','学术成果','荣誉奖励'], 'en': ['Home','Experience','Publications','Honors & Awards']}
 LABEL = {l: dict(zip(NAV,v)) for l,v in L.items()}
-LABEL['zh'].update(profile='个人资料',publication_categories='论文研究方向分类',projects='科研项目',education='教育经历',services='学术服务与兼职',news='近期动态',competitions='学科竞赛',journal='期刊论文',conference='会议论文',preprint='预印本',patent='发明专利',software='软件著作权',resource='开源数据',accepted='已录用',published='已发表',released='已公开',awarded='已授权',applied='已申请',title='荣誉称号',scholarship='奖学金',work='科研与工作经历',direction='研究方向',vertical='纵向科研项目',engineering='重大工程关键技术研究项目',industry='企业产学研合作项目',international='国际合作研究项目',student='学生科研与创新项目',national='国家级竞赛',provincial='省部级竞赛',university='校级竞赛',other='其他竞赛')
+LABEL['zh'].update(profile='个人资料',publication_categories='论文研究方向分类',projects='科研项目',education='教育经历',services='学术服务与兼职',news='近期动态',competitions='学科竞赛',journal='期刊论文',conference='会议论文',preprint='预印本',patent='发明专利',software='软件著作权',resource='开源数据',accepted='已录用',published='已发表',released='已公开',awarded='已授权',applied='已申请',title='荣誉称号',scholarship='奖学金',work='科研与工作经历',direction='研究方向',vertical='纵向科研项目',engineering='重大工程关键技术研究项目',industry='企业产学研合作项目',international='国际合作研究项目',student='学生科研与创新项目',national='国家级',provincial='省部级',university='校级竞赛',other='其他竞赛')
 LABEL['en'].update(profile='Profile',publication_categories='Publication categories',projects='Research Projects',education='Education',services='Academic Services & Appointments',news='Recent News',competitions='Academic Competitions',journal='Journal Articles',conference='Conference Papers',preprint='Preprints',patent='Patents',software='Software Copyrights',resource='Open Research Data',accepted='Accepted',published='Published',released='Released',awarded='Granted',applied='Filed',title='Honors & Distinctions',scholarship='Scholarships',work='Research & Professional Experience',direction='Research Interests',vertical='Funded Research Projects',engineering='Major Engineering Projects',industry='Industry–University Collaboration',international='International Research Collaboration',student='Student Research & Innovation Projects',national='National Competitions',provincial='Provincial Competitions',university='University Competitions',other='Other Competitions')
 PUB_TYPES=['journal','conference','preprint','patent','software','resource']
 PROJ_TYPES=['vertical','engineering','industry','international','student']
@@ -177,6 +177,10 @@ def entry(r,l):
 def education_entry(r,l):
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
 
+def award_entry(r,l):
+    # Plain text for honors, scholarships and competitions; no automatic bold.
+    return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),*(loc(r.get(k),l) for k in ('agency','number','detail','role','rank','contribution'))) if v)
+
 def project_entry(r,l):
     # Plain text for project entries only; keep the numbered list.
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),*(loc(r.get(k),l) for k in ('agency','number','detail','role','rank','contribution'))) if v)
@@ -243,7 +247,7 @@ def home(l):
     featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
     bio_label='个人简介' if l=='zh' else 'About'
     sections=[(lab(l,'news'),'recent-news',news(l)),(lab(l,'education'),'education',rows('education')),('荣誉与奖项' if l=='zh' else 'Honors & Awards','honors-awards',featured),('学术服务' if l=='zh' else 'Academic Service','academic-service',[r for r in rows('services') if r.get('featured',True)][:8])]
-    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else news_entry if a=='recent-news' else entry) for t,a,rr in sections)
+    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else news_entry if a=='recent-news' else award_entry if a=='honors-awards' else entry) for t,a,rr in sections)
     return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n:::::\n'
 
 def page(k,l):
@@ -267,8 +271,8 @@ def page(k,l):
         body+=block(lab(l,'patent'),[r for r in rows('publications') if r['type']=='patent'],l,renderer=publication,anchor='patents')
         body+=block(lab(l,'resource'),[r for r in rows('publications') if r['type']=='resource'],l,renderer=publication,anchor='open-data')
     elif k=='honors':
-        body=''.join(block(lab(l,t),[r for r in rows('honors') if r['type']==t],l) for t in ('title','scholarship'))
-        body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3) for t in ('national','provincial','university','other') if any(r['level']==t for r in D['competitions'])],l)
+        body=''.join(block(lab(l,t),[r for r in rows('honors') if r['type']==t],l,renderer=award_entry) for t in ('title','scholarship'))
+        body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3,renderer=award_entry) for t in ('national','provincial','university','other') if any(r['level']==t for r in D['competitions'])],l)
     else:body=block(lab(l,'education'),rows('education'),l,renderer=education_entry)+experience_block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
     meta={'title':loc(P['name'],l) if k=='index' else lab(l,k),'toc':k!='index','page-layout':'full' if k=='index' else 'article'}
     return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+'\n'
