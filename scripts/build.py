@@ -187,7 +187,7 @@ def home_award_entry(r,l):
     d=h.get('date') or date(r,l)
     t=loc(h.get('title') or r['title'],l)
     agency=loc(h.get('agency') or r.get('agency'),l)
-    return '　'.join(v for v in (b(d) if d else '',b(t) if t else '',md(agency) if agency else '') if v)
+    return '　'.join(md(v) for v in (d,t,agency) if v)
 
 def project_entry(r,l):
     # Plain text for project entries only; keep the numbered list.
