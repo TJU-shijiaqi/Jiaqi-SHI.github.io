@@ -15,7 +15,7 @@ REPO = os.environ.get('GITHUB_REPOSITORY') or P['repository']
 L = {'zh': ['主页','个人经历','学术成果','荣誉奖励'], 'en': ['Home','Experience','Publications','Honors & Awards']}
 LABEL = {l: dict(zip(NAV,v)) for l,v in L.items()}
 LABEL['zh'].update(profile='个人资料',publication_categories='论文研究方向分类',projects='科研项目',education='教育经历',services='学术服务与兼职',news='近期动态',competitions='学科竞赛',journal='期刊论文',conference='会议论文',preprint='预印本',patent='发明专利',software='软件著作权',resource='开源数据',accepted='已录用',published='已发表',released='已公开',awarded='已授权',applied='已申请',title='荣誉称号',scholarship='奖学金',work='科研与工作经历',direction='研究方向',vertical='纵向科研项目',engineering='重大工程关键技术研究项目',industry='企业产学研合作项目',international='国际合作研究项目',student='学生科研与创新项目',national='国家级竞赛',provincial='省部级竞赛',university='校级竞赛',other='其他竞赛')
-LABEL['en'].update(profile='Profile',publication_categories='Publication categories',projects='Research Projects',education='Education',services='Academic Services & Appointments',news='Recent News',competitions='Academic Competitions',journal='Journal Articles',conference='Conference Papers',preprint='Preprints',patent='Patents',software='Software Copyrights',resource='Open Research Data',accepted='Accepted',published='Published',released='Released',awarded='Granted',applied='Filed',title='Honors & Distinctions',scholarship='Scholarships',work='Research & Professional Experience',direction='Research Directions',vertical='Funded Research Projects',engineering='Major Engineering Projects',industry='Industry–University Collaboration',international='International Research Collaboration',student='Student Research & Innovation Projects',national='National Competitions',provincial='Provincial Competitions',university='University Competitions',other='Other Competitions')
+LABEL['en'].update(profile='Profile',publication_categories='Publication categories',projects='Research Projects',education='Education',services='Academic Services & Appointments',news='Recent News',competitions='Academic Competitions',journal='Journal Articles',conference='Conference Papers',preprint='Preprints',patent='Patents',software='Software Copyrights',resource='Open Research Data',accepted='Accepted',published='Published',released='Released',awarded='Granted',applied='Filed',title='Honors & Distinctions',scholarship='Scholarships',work='Research & Professional Experience',direction='Research Interests',vertical='Funded Research Projects',engineering='Major Engineering Projects',industry='Industry–University Collaboration',international='International Research Collaboration',student='Student Research & Innovation Projects',national='National Competitions',provincial='Provincial Competitions',university='University Competitions',other='Other Competitions')
 PUB_TYPES=['journal','conference','preprint','patent','software','resource']
 PROJ_TYPES=['vertical','engineering','industry','international','student']
 
@@ -69,6 +69,7 @@ def validate():
             if not loc(r.get('venue'),'zh'):raise ValueError(f'Missing venue: {i}')
         if doi(r) and not re.fullmatch(r'10\.\d{4,9}/\S+',doi(r)):raise ValueError(f'Invalid DOI: {i}')
         for key in ('pdf','code','data','url'): check_url(r.get(key),True)
+        check_url(r.get('pdf_access_url'))
     for r in D['experience']:
         links=r.get('detail_links',[])
         if not isinstance(links,list):raise ValueError('experience detail_links must be a list')
@@ -105,10 +106,42 @@ def publication(r,l):
     tail=', '.join(str(v) for v in [r.get('year'),r.get('volume'),r.get('pages'),r.get('number')] if v)
     status=r.get('status'); state=' ('+lab(l,status)+')' if status in ('accepted','awarded','applied') else ''
     lang=' (in Chinese)' if l=='en' and r.get('language')=='zh' else ''
-    s=prefix+md(title)+'. '+(b(venue)+', ' if venue else '')+md(tail)+state+lang+'.'
+    if r['type'] in ('journal','conference'):
+        if isinstance(a,list) and a:
+            sep='，' if l=='zh' and r.get('language')=='zh' else ', '
+            authors=sep.join(b(name) if i==r.get('self_index') else md(name) for i,name in enumerate(a))
+            prefix=authors+(' ' if a[-1].endswith('.') else '. ')
+        year=str(r.get('year') or '')
+        volume=str(r.get('volume') or '')
+        pages=str(r.get('pages') or '')
+        if r['type']=='journal':
+            if l=='zh' and r.get('language')=='zh':
+                tail=year+('，'+volume if volume else '')+('：'+pages if pages else '')
+            else:
+                tail=(volume+' ('+year+')' if volume else year)+(', '+pages if pages else '')
+        else:
+            tail=year+(', vol. '+volume if volume else '')+(', pp. '+pages if pages else '')
+        s=prefix+md(title)+'. '+('[***'+md(venue)+'***]{.publication-venue}, ' if venue else '')+md(tail)+state+lang+'.'
+    else:
+        s=prefix+md(title)+'. '+(b(venue)+', ' if venue else '')+md(tail)+state+lang+'.'
     details=loc(r.get('detail'),l)
     if details:s+=' '+md(details)
     ll=[]
+    if r['type'] in ('journal','conference','preprint'):
+        def paper_button(label, target, description):
+            return (f'<a class="publication-link" href="{html.escape(str(target),quote=True)}" '
+                    f'target="_blank" rel="noopener noreferrer" title="{html.escape(description,quote=True)}" '
+                    f'aria-label="{html.escape(description,quote=True)}">{label}</a>')
+        if doi(r):ll.append(paper_button('DOI','https://doi.org/'+doi(r),'查看 DOI' if l=='zh' else 'Open DOI'))
+        # Prefer explicitly configured PDF, then a real local file, then the publisher access page.
+        default_pdf='papers/'+str(r['id'])+'.pdf'
+        pdf=r.get('pdf') or (default_pdf if (ROOT/default_pdf).is_file() else '')
+        access=r.get('pdf_access_url')
+        if pdf:ll.append(paper_button('PDF',pdf,'阅读 PDF 全文' if l=='zh' else 'Read full-text PDF'))
+        elif access:ll.append(paper_button('PDF',access,'前往出版社获取 PDF（可能需要订阅）' if l=='zh' else 'Access PDF via publisher (subscription may be required)'))
+        for k,t in [('code','Code'),('data','Data'),('url','链接' if l=='zh' else 'Link')]:
+            if r.get(k) and r[k]!=access:ll.append(paper_button(t,r[k],t))
+        return s+(' <span class="publication-links">'+' '.join(ll)+'</span>' if ll else '')
     if doi(r):ll.append(link('DOI','https://doi.org/'+doi(r)))
     for k,t in [('pdf','PDF'),('code','Code'),('data','Data'),('url','链接' if l=='zh' else 'Link')]:
         if r.get(k):ll.append(link(t,r[k]))
@@ -196,8 +229,9 @@ def page(k,l):
         body+='\n\n## '+lab(l,'journal')+' {#journal-articles}\n\n'
         if uncategorized:body+='\n\n'.join('- '+publication(r,l) for r in uncategorized)+'\n'
         for c in categories:
-            body+=block(loc(c['title'],l),[r for r in journals if r['category']==c['id']],l,3,publication)
-        if not categories and not uncategorized:body+='&nbsp;\n'
+            matching=[r for r in journals if r['category']==c['id']]
+            if matching:body+=block(loc(c['title'],l),matching,l,3,publication)
+        if not journals:body+='&nbsp;\n'
         body+=block(lab(l,'conference'),[r for r in rows('publications') if r['type']=='conference'],l,renderer=publication,anchor='conference-papers')
         body+=block(lab(l,'projects'),rows('projects'),l,ordered=True,anchor='research-projects')
         body+=block(lab(l,'patent'),[r for r in rows('publications') if r['type']=='patent'],l,renderer=publication,anchor='patents')
