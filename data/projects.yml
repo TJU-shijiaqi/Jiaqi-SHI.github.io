@@ -1,12 +1,26 @@
-- start: '2024.01'
-  end: '2027.12'
-  title:
-    zh: 科研项目名称
-    en: Research Project Title
-  agency:
-    zh: 资助机构名称
-    en: Funding Agency
-  number: ''
-  role:
-    zh: 参与
-    en: Participant
+# 科研项目 / Research Projects
+# 每条完整履历保存在 title 中，避免现有构建脚本按时间重新排序。
+- title:
+    zh: 国家自然科学基金委员会，面上项目，52678254，数据驱动的钢框架抗震韧性及可持续性多维协同评价机制与智能设计方法研究，2027.01-2030.12，参与。
+    en: National Natural Science Foundation of China, General Program, 52678254, Data-driven multivariate collaborative assessment mechanisms and intelligent design methods for seismic resilience and sustainability of steel frames, 2027.01-2030.12, Participant.
+- title:
+    zh: 国家自然科学基金委员会，面上项目，52378182，基于自复位混合阻尼实现钢框架结构综合韧性提升的多性态地震响应机理与设计调控方法研究，2024.01-2027.12，参与。
+    en: National Natural Science Foundation of China, General Program, 52378182, Multi-performance seismic response mechanisms and design regulation methods for enhancing the comprehensive resilience of steel frame structures through self-centering hybrid damping, 2024.01-2027.12, Participant.
+- title:
+    zh: 国家重点研发计划，2022YFC3801904，全装配抗震高韧性钢框架结构体系与标准化关键技术，2022.11-2026.10，参与。
+    en: National Key Research and Development Program of China, 2022YFC3801904, Fully prefabricated earthquake-resistant high-resilience steel frame systems and key standardization technologies, 2022.11-2026.10, Participant.
+- title:
+    zh: 上海市科技计划项目，24YF2749100，基于多模态特征融合与可解释人工智能的结构状态识别，2024.12-2027.11，参与。
+    en: Shanghai Science and Technology Program, 24YF2749100, Structural condition identification based on multimodal feature fusion and explainable artificial intelligence, 2024.12-2027.11, Participant.
+- title:
+    zh: 上海市科技计划项目，22dz1201705，基于数值仿真的高性能模块化空间装配能效提升技术研究，2022.09-2025.08，参与。
+    en: Shanghai Science and Technology Program, 22dz1201705, Numerical simulation-based technologies for improving assembly energy efficiency of high-performance modular spaces, 2022.09-2025.08, Participant.
+- title:
+    zh: 同济大学地震工程国际合作联合实验室中外合作项目，Resilience and sustainability-informed steel structure design assessment and optimization，2024.07-2026.06，参与。
+    en: Collaborative Research Project under the International Joint Research Laboratory of Earthquake Engineering at Tongji University, Resilience and sustainability-informed steel structure design assessment and optimization, 2024.07-2026.06, Participant.
+- title:
+    zh: 重庆市大学生创新训练项目，地面光伏板群风荷载的数值模拟研究，2022.06-2023.05，主持。
+    en: Chongqing Municipal Undergraduate Innovation Training Program, Numerical simulation of wind loads on ground-mounted photovoltaic arrays, 2022.06-2023.05, Project Leader.
+- title:
+    zh: 重庆市大学生创新训练项目，三维Kagome点阵夹芯板有效性能的仿真数值模拟与实验研究，2021.06-2022.05，参与。
+    en: Chongqing Municipal Undergraduate Innovation Training Program, Numerical simulation and experimental investigation of the effective properties of three-dimensional Kagome lattice sandwich panels, 2021.06-2022.05, Participant.
