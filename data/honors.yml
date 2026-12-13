@@ -1,2 +1,52 @@
-# 仅录入允许公开的内容。字段示例见 README.md。
-[]
+- date: '2025'
+  type: title
+  title:
+    zh: 优秀学生干部
+    en: Excellent Student Cadre
+  agency:
+    zh: 同济大学
+    en: Tongji University
+  featured: true
+  news: false
+- date: '2023'
+  type: title
+  title:
+    zh: 优秀学生
+    en: Outstanding Student
+  agency:
+    zh: 重庆市教育委员会
+    en: Chongqing Municipal Education Commission
+  featured: true
+  news: false
+- start: '2021'
+  end: '2024'
+  type: scholarship
+  title:
+    zh: 国家奖学金（3次）
+    en: National Scholarship (three times)
+  agency:
+    zh: 中华人民共和国教育部
+    en: Ministry of Education of the People’s Republic of China
+  featured: true
+  news: false
+- date: '2022'
+  type: scholarship
+  title:
+    zh: Scholarship in Gratitude to Modern and Contemporary Chinese Scientists
+    en: Scholarship in Gratitude to Modern and Contemporary Chinese Scientists
+  agency:
+    zh: Southwest Jiaotong University–Jianyong Education Development Center
+    en: Southwest Jiaotong University–Jianyong Education Development Center
+  featured: true
+  news: false
+- start: '2020'
+  end: '2024'
+  type: scholarship
+  title:
+    zh: 一等奖学金（7次）
+    en: First-Class Scholarship (seven times)
+  agency:
+    zh: 重庆大学
+    en: Chongqing University
+  featured: true
+  news: false

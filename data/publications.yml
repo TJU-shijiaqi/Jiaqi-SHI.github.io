@@ -9,12 +9,12 @@
   authors:
     zh:
     - Shi, J.
-    - Wang, W.
+    - Wang, W.*
     - Xie, Z.
     - Sun, M.
     en:
     - Shi, J.
-    - Wang, W.
+    - Wang, W.*
     - Xie, Z.
     - Sun, M.
   self_index: 0
@@ -31,7 +31,6 @@
   code: ''
   data: ''
   category: materials
-  publication_date: '2026.04'
 - id: shi2026lstm
   type: journal
   year: 2026
@@ -41,12 +40,12 @@
   authors:
     zh:
     - 史佳祺
-    - 王伟
+    - 王伟*
     - 胡书领
     - 张瑞斌
     en:
     - Shi, J.
-    - Wang, W.
+    - Wang, W.*
     - Hu, S.
     - Zhang, R.
   self_index: 0
@@ -63,3 +62,30 @@
   code: ''
   data: ''
   category: structures
+- id: shi2025icces
+  type: conference
+  year: 2025
+  title:
+    zh: A LSTM-based method for predicting seismic displacement response of self-centering braced steel frame structures
+    en: A LSTM-based method for predicting seismic displacement response of self-centering braced steel frame structures
+  authors:
+    zh:
+    - Shi, J.
+    - Wang, W.*
+    en:
+    - Shi, J.
+    - Wang, W.*
+  self_index: 0
+  venue:
+    zh: ICCES 2025
+    en: ICCES 2025
+  detail:
+    zh: 2025年5月25–29日，中国长沙；全文发表，口头报告。
+    en: Changsha, China, May 25–29, 2025; full paper published and oral presentation.
+  doi: ''
+  status: published
+  language: en
+  pdf: ''
+  code: ''
+  data: ''
+  news: false

@@ -1,1 +1,46 @@
-[]
+- start: '2026.03'
+  end: Present
+  title:
+    zh: 基于深度学习的弹塑性本构建模与可迁移材料表征学习研究
+    en: Deep learning-based elastoplastic constitutive modeling and transferable material representation learning
+  detail: &id001
+    zh: 同济大学，土木工程防灾减灾全国重点实验室；Shanghai Engineering Research Center for Resilient Cities and Intelligent Disaster Mitigation
+    en: State Key Laboratory of Disaster Reduction in Civil Engineering & Shanghai Engineering Research Center for Resilient
+      Cities and Intelligent Disaster Mitigation, Tongji University
+  contribution:
+    zh: 开展材料条件化多轴弹塑性响应重建及有限循环观测下的多视角材料表征学习，支持单轴本构预测与新材料适配。
+    en: Developing material-conditioned multiaxial elastoplastic response reconstruction and multi-view material representation
+      learning from limited cyclic observations for transferable uniaxial constitutive prediction and adaptation to new materials.
+- start: '2025.08'
+  end: '2026.02'
+  title:
+    zh: 知识引导的代理模型辅助钢材循环塑性本构参数反演标定研究
+    en: Knowledge-guided surrogate-assisted inverse calibration of cyclic plasticity models for structural steels
+  detail: *id001
+  contribution:
+    zh: 结合机器学习参数初始化与基于本构模型的优化，利用试验响应评价标定精度、计算效率及适用性。
+    en: Integrating machine learning-based parameter initialization with constitutive-model-based optimization and evaluating
+      calibration accuracy, efficiency, and applicability using experimental responses.
+- start: '2024.09'
+  end: '2025.07'
+  title:
+    zh: 面向超高层建筑工程的Q550GJC高强钢焊后力学性能试验与机器学习预测研究（产学研合作）
+    en: Experimental characterization and machine learning-assisted prediction of post-weld mechanical properties of Q550GJC
+      high-strength steel for a supertall building project (industry collaboration)
+  detail: *id001
+  contribution:
+    zh: 开展十字焊接接头单调拉伸试验，预测屈服强度与抗拉强度的空间变化，并分析关键焊接区域的影响。
+    en: Conducting monotonic tensile tests on cruciform welded joints, predicting spatially varying yield and ultimate strengths,
+      and identifying influential welding regions through interpretability analysis.
+- start: '2023.09'
+  end: '2024.06'
+  title:
+    zh: 基于LSTM的自复位支撑钢框架地震响应预测研究
+    en: LSTM-based seismic response prediction of self-centering braced steel frame structures
+  detail:
+    zh: 重庆大学土木工程学院；同济大学
+    en: School of Civil Engineering, Chongqing University & Department of Structural Engineering, Tongji University
+  contribution:
+    zh: 基于地震加速度记录预测结构位移时程，分析输入窗口与数据集划分对泛化性能的影响。
+    en: Predicting displacement histories from ground acceleration records and evaluating the effects of input window size
+      and dataset partitioning on generalization.

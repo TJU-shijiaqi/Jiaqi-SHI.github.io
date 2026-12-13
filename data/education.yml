@@ -1,17 +1,17 @@
-- start: ''
-  end: 'Present'
+- start: '2024.09'
+  end: Present
   title:
     zh: 同济大学
     en: Tongji University
   detail:
-    zh: '土木工程学院，建筑工程系，结构工程，博士研究生，导师：王伟教授'
-    en: 'College of Civil Engineering, Ph.D. student in Structural Engineering, Supervisor: Prof. Wei Wang'
-
-- start: ''
-  end: ''
+    zh: 土木工程学院，土木工程（结构工程方向），博士研究生；GPA：88.5/100；导师：王伟教授
+    en: 'College of Civil Engineering, Ph.D. student in Civil Engineering (Structural Engineering); GPA: 88.5/100; Supervisor:
+      Prof. Wei Wang'
+- start: '2020.09'
+  end: '2024.06'
   title:
     zh: 重庆大学
     en: Chongqing University
   detail:
-    zh: '土木工程学院，土木工程，工学学士（GPA: 3.65/4.0，综合排名：5/571）'
-    en: 'School of Civil Engineering, B.Eng. in Civil Engineering (GPA: 3.65/4.0, Ranking: 5/571)'
+    zh: 土木工程学院，土木工程，工学学士；GPA：3.65/4.0；综合排名：5/571
+    en: 'School of Civil Engineering, B.Eng. in Civil Engineering; GPA: 3.65/4.0; Overall Rank: 5/571'

@@ -1,2 +1,20 @@
-# 仅录入允许公开的内容。字段示例见 README.md。
-[]
+- date: '2024'
+  level: national
+  title:
+    zh: 全国大学生钢结构创新竞赛一等奖
+    en: First Prize, National Steel Structure Innovation Competition for University Students
+  agency:
+    zh: 中国钢结构协会
+    en: China Steel Construction Society (CSCS)
+  featured: true
+  news: false
+- date: '2023'
+  level: national
+  title:
+    zh: 全国周培源大学生力学竞赛三等奖
+    en: Third Prize, National Zhou Peiyuan Competition on Mechanics
+  agency:
+    zh: 中国力学学会
+    en: Chinese Society of Theoretical and Applied Mechanics (CSTAM)
+  featured: true
+  news: false
