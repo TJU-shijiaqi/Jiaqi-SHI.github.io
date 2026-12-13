@@ -110,17 +110,23 @@ body:has(.home-grid) main#quarto-document-content {
   .profile-side img.profile-photo, .profile-photo-placeholder { width: 180px; }
 }
 
-/* Research experience: restrained, dark academic publication links. */
-.research-experience a,
-.research-experience a:visited {
-  color: #28465C !important;
-  font-style: italic;
-  font-weight: inherit;
+/* Research experience: compact two-paragraph entries, scoped to this section. */
+.research-experience { margin: 0 0 1.05rem; text-align: left; }
+.research-experience .experience-meta p { margin: 0; font-weight: 400; }
+.research-experience .experience-meta strong { font-weight: 650; }
+.research-experience .experience-detail p { margin: .22rem 0 0; text-indent: 0; font-weight: 400; }
+.research-experience .experience-detail a.experience-venue,
+.research-experience .experience-detail a.experience-venue:link,
+.research-experience .experience-detail a.experience-venue:visited {
+  color: #28465c !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
   text-decoration: none;
 }
-.research-experience a:hover,
-.research-experience a:focus-visible {
-  color: #142E42 !important;
+.research-experience .experience-detail a.experience-venue em { font-style: italic !important; }
+.research-experience .experience-detail a.experience-venue:hover,
+.research-experience .experience-detail a.experience-venue:focus-visible {
+  color: #142e42 !important;
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-underline-offset: .15em;
 }
