@@ -1,46 +1,85 @@
-- start: '2026.03'
+- start: '2026.12'
   end: Present
   title:
-    zh: 基于深度学习的弹塑性本构建模与可迁移材料表征学习研究
-    en: Deep learning-based elastoplastic constitutive modeling and transferable material representation learning
-  detail: &id001
-    zh: 同济大学，土木工程防灾减灾全国重点实验室；Shanghai Engineering Research Center for Resilient Cities and Intelligent Disaster Mitigation
-    en: State Key Laboratory of Disaster Reduction in Civil Engineering & Shanghai Engineering Research Center for Resilient
-      Cities and Intelligent Disaster Mitigation, Tongji University
-  contribution:
-    zh: 开展材料条件化多轴弹塑性响应重建及有限循环观测下的多视角材料表征学习，支持单轴本构预测与新材料适配。
-    en: Developing material-conditioned multiaxial elastoplastic response reconstruction and multi-view material representation
-      learning from limited cyclic observations for transferable uniaxial constitutive prediction and adaptation to new materials.
+    zh: 多机制滞回行为表征与通用恢复力智能建模研究
+    en: Representation of Diverse Hysteretic Mechanisms and Unified Data-Driven Restoring Force Modeling
+  agency:
+    zh: 同济大学土木工程防灾减灾全国重点实验室
+    en: State Key Laboratory of Disaster Reduction in Civil Engineering, Tongji University
+  detail:
+    zh: ''
+    en: ''
+
+- start: '2026.03'
+  end: '2026.11'
+  title:
+    zh: 基于深度学习的弹塑性本构建模与可迁移材料表征研究
+    en: Deep Learning-Based Elastoplastic Constitutive Modeling and Transferable Material Representation Learning
+  agency:
+    zh: 同济大学土木工程防灾减灾全国重点实验室
+    en: State Key Laboratory of Disaster Reduction in Civil Engineering, Tongji University
+  detail:
+    zh: 构建材料条件化的深度学习本构框架，实现路径依赖的多轴弹塑性响应重建；建立多视图材料表征学习方法，从有限循环试验中提取材料行为信息，实现单轴本构响应的可迁移预测与新材料适应。
+    en: Developed a material-conditioned deep learning framework for history-dependent multiaxial elastoplastic response reconstruction and a multi-view material representation learning method that extracts material behavior from limited cyclic tests for transferable uniaxial constitutive prediction and adaptation to new materials.
+
 - start: '2025.08'
   end: '2026.02'
   title:
-    zh: 知识引导的代理模型辅助钢材循环塑性本构参数反演标定研究
-    en: Knowledge-guided surrogate-assisted inverse calibration of cyclic plasticity models for structural steels
-  detail: *id001
-  contribution:
-    zh: 结合机器学习参数初始化与基于本构模型的优化，利用试验响应评价标定精度、计算效率及适用性。
-    en: Integrating machine learning-based parameter initialization with constitutive-model-based optimization and evaluating
-      calibration accuracy, efficiency, and applicability using experimental responses.
+    zh: 知识引导的钢材循环塑性本构参数反演标定研究
+    en: Knowledge-Guided Surrogate-Assisted Inverse Calibration of Cyclic Plasticity Models for Structural Steels
+  agency:
+    zh: 同济大学土木工程防灾减灾全国重点实验室
+    en: State Key Laboratory of Disaster Reduction in Civil Engineering, Tongji University
+  detail:
+    zh: 建立知识引导的代理模型辅助本构参数反演框架，将机器学习参数初始化与基于本构模型的优化标定相结合，基于钢材循环试验数据评价标定精度、计算效率与方法适用性。
+    en: Developed a knowledge-guided surrogate-assisted inverse calibration framework that integrates machine learning-based parameter initialization with constitutive model-based optimization. Evaluated calibration accuracy, computational efficiency, and applicability using experimental cyclic responses of structural steels.
+
 - start: '2024.09'
   end: '2025.07'
   title:
-    zh: 面向超高层建筑工程的Q550GJC高强钢焊后力学性能试验与机器学习预测研究（产学研合作）
-    en: Experimental characterization and machine learning-assisted prediction of post-weld mechanical properties of Q550GJC
-      high-strength steel for a supertall building project (industry collaboration)
-  detail: *id001
-  contribution:
-    zh: 开展十字焊接接头单调拉伸试验，预测屈服强度与抗拉强度的空间变化，并分析关键焊接区域的影响。
-    en: Conducting monotonic tensile tests on cruciform welded joints, predicting spatially varying yield and ultimate strengths,
-      and identifying influential welding regions through interpretability analysis.
+    zh: Q550GJC高强钢焊后力学性能试验与机器学习预测研究
+    en: Experimental Investigation and Machine Learning Prediction of Post-Weld Mechanical Properties of Q550GJC High-Strength Steel
+  agency:
+    zh: 同济大学土木工程防灾减灾全国重点实验室
+    en: State Key Laboratory of Disaster Reduction in Civil Engineering, Tongji University
+  detail:
+    zh: 面向超高层建筑工程开展企业合作研究，通过十字型焊接接头材料的单调拉伸试验分析焊后力学性能的空间分布，采用机器学习预测屈服强度与抗拉强度，并结合可解释性分析识别关键焊接影响区域。相关成果发表于Engineering Structures。
+    en: Conducted an industry-collaborative study for supertall building applications, using monotonic tensile tests of material from cruciform welded joints to characterize spatial variations in post-weld mechanical properties. Predicted yield and tensile strengths using machine learning and identified key weld-affected regions through model interpretability analysis. Related findings were published in Engineering Structures.
+  detail_links:
+    - label:
+        zh: Engineering Structures
+        en: Engineering Structures
+      url: 'https://www.sciencedirect.com/science/article/pii/S014102962600249X'
+
 - start: '2023.09'
   end: '2024.06'
   title:
     zh: 基于LSTM的自复位支撑钢框架地震响应预测研究
-    en: LSTM-based seismic response prediction of self-centering braced steel frame structures
+    en: LSTM-Based Seismic Response Prediction of Self-Centering Braced Steel Frames
+  agency:
+    zh: 重庆大学土木工程学院、同济大学土木工程学院
+    en: School of Civil Engineering, Chongqing University; College of Civil Engineering, Tongji University
   detail:
-    zh: 重庆大学土木工程学院；同济大学
-    en: School of Civil Engineering, Chongqing University & Department of Structural Engineering, Tongji University
-  contribution:
-    zh: 基于地震加速度记录预测结构位移时程，分析输入窗口与数据集划分对泛化性能的影响。
-    en: Predicting displacement histories from ground acceleration records and evaluating the effects of input window size
-      and dataset partitioning on generalization.
+    zh: 建立基于长短期记忆网络的结构地震位移时程预测模型，以地震加速度记录为输入，分析输入时间窗口及数据集划分对预测性能的影响，评价模型的泛化能力。相关成果发表于《结构工程师》和ICCES 2025会议论文集。
+    en: Developed an LSTM-based model to predict seismic displacement histories from ground acceleration records. Investigated the effects of input time windows and dataset partitioning on prediction performance and evaluated model generalization. Related findings were published in Structural Engineers and the ICCES 2025 conference proceedings.
+  detail_links:
+    - label:
+        zh: 《结构工程师》
+        en: Structural Engineers
+      url: 'https://kns.cnki.net/kcms2/article/abstract?v=K8FEFNh7C12XVsAdYfWZz7GuMp6sY3SWMvAqC_gs3iOKF3akfIiidC-eNdOjd0kP_SFhlBg-waNfUwu-ankMBzf5-_BHe8cdmAf0q8NsKXsvLAwFyfkEyf70abLErupcjwNwg-1LAF0EPZx1sRq3jFzQkTGAQgmKwKgdTru09CBXWl2JlDknY8JFaZLzxX9D&uniplatform=NZKPT&captchaId=b3789456-f2e6-47fe-813a-e0ae20ea7972'
+    - label:
+        zh: ICCES 2025
+        en: ICCES 2025
+      url: 'https://link.springer.com/chapter/10.1007/978-3-031-96732-0_98'
+
+- start: '2022.07'
+  end: '2023.06'
+  title:
+    zh: 地面光伏板群风荷载的数值模拟研究
+    en: Numerical Simulation of Wind Loads on Ground-Mounted Photovoltaic Arrays
+  agency:
+    zh: 重庆大学土木工程学院
+    en: School of Civil Engineering, Chongqing University
+  detail:
+    zh: 依托重庆市科研训练项目，开展平地与山地光伏板阵列的参数化建模及风荷载数值模拟，结合风洞试验数据验证数值模型，分析板间距、风向角及阵列位置对风荷载体型系数的影响，确定最不利体型系数。项目获优秀结题。
+    en: Conducted parametric modeling and numerical simulation of wind loads on photovoltaic arrays over flat and mountainous terrain through a Chongqing municipal research training project. Validated the numerical model against wind tunnel data and investigated the effects of panel spacing, wind direction, and array location on wind load shape coefficients to identify the most unfavorable coefficients. The project received an Excellent rating upon completion.
