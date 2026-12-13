@@ -177,15 +177,15 @@
   authors:
     zh:
     - Shi, J.
-    - Wang, W.*
-    - Gao, Y.
+    - Wang, W.
+    - Gao, Y.*
     - Du, M.
     - Du, J.
     - Gao, S.
     en:
     - Shi, J.
-    - Wang, W.*
-    - Gao, Y.
+    - Wang, W.
+    - Gao, Y.*
     - Du, M.
     - Du, J.
     - Gao, S.
@@ -204,8 +204,8 @@
   type: conference
   year: 2025
   title:
-    zh: （论文题名待补充）
-    en: (Paper title to be added)
+    zh: Experimental Study on Mechanical Properties of Q550GJC Cruciform Welded Joint with Stiffener Plates
+    en: Experimental Study on Mechanical Properties of Q550GJC Cruciform Welded Joint with Stiffener Plates
   authors:
     zh:
     - Zhao, Z.
