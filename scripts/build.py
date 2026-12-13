@@ -137,6 +137,22 @@ def entry(r,l):
 def education_entry(r,l):
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
 
+def experience_block(title, rr, l):
+    # Dedicated research layout: no list markers and no extra TOC headings.
+    heading='\n\n## '+md(title)+'\n\n'
+    cards=[]
+    for r in rr:
+        lines=[]
+        if date(r,l):lines.append('['+md(date(r,l))+']{.text-muted .small}')
+        lines.append(b(loc(r['title'],l)))
+        agency=loc(r.get('agency'),l)
+        if agency:lines.append('['+md(agency)+']{.text-muted .small}')
+        # Two trailing spaces are Pandoc hard line breaks.
+        body='  \n'.join(lines)
+        if loc(r.get('detail'),l):body+='\n\n'+linked_detail(r,l)
+        cards.append('::: {.research-experience .mb-4}\n\n'+body+'\n\n:::')
+    return heading+('\n\n'.join(cards) if cards else '&nbsp;')+'\n'
+
 def block(title, rr, l,level=2,renderer=entry,ordered=False,anchor=None):
     heading='\n\n'+'#'*level+' '+md(title)+(f' {{#{anchor}}}' if anchor else '')+'\n\n'
     return heading+('\n\n'.join(('1. ' if ordered else '- ')+renderer(r,l) for r in rr) if rr else '&nbsp;')+'\n'
@@ -186,7 +202,7 @@ def page(k,l):
     elif k=='honors':
         body=''.join(block(lab(l,t),[r for r in rows('honors') if r['type']==t],l) for t in ('title','scholarship'))
         body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3) for t in ('national','provincial','university','other') if any(r['level']==t for r in D['competitions'])],l)
-    else:body=block(lab(l,'education'),rows('education'),l,renderer=education_entry)+block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
+    else:body=block(lab(l,'education'),rows('education'),l,renderer=education_entry)+experience_block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
     meta={'title':loc(P['name'],l) if k=='index' else lab(l,k),'toc':k!='index','page-layout':'full' if k=='index' else 'article'}
     return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+'\n'
 def prepare():
