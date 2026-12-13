@@ -86,3 +86,41 @@ body:has(.home-grid) main#quarto-document-content {
   .home-grid { margin-top: 12px; }
   .profile-side img.profile-photo { max-width: min(100%, 155px); }
 }
+
+/* V5.4: high-resolution portrait, original file and natural proportions. */
+.home-grid { grid-template-columns: 250px minmax(0, 1fr); gap: 40px; max-width: 1080px; }
+.profile-side img.profile-photo, .profile-photo-placeholder {
+  width: 240px; max-width: 100%;
+}
+.profile-side img.profile-photo {
+  height: auto !important; aspect-ratio: auto !important;
+  object-fit: contain !important; image-rendering: auto;
+  filter: none; transform: none;
+}
+@media (max-width: 1100px) {
+  .home-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+  .profile-side img.profile-photo, .profile-photo-placeholder { width: 210px; }
+}
+@media (max-width: 900px) {
+  .home-grid { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; }
+  .profile-side img.profile-photo, .profile-photo-placeholder { width: 180px; }
+}
+@media (max-width: 620px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .profile-side img.profile-photo, .profile-photo-placeholder { width: 180px; }
+}
+
+/* Research experience: restrained, dark academic publication links. */
+.research-experience a,
+.research-experience a:visited {
+  color: #28465C !important;
+  font-style: italic;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.research-experience a:hover,
+.research-experience a:focus-visible {
+  color: #142E42 !important;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
