@@ -220,7 +220,7 @@ def page(k,l):
     if k=='index':body=home(l)
     elif k=='publications':
         body=('学者主页：' if l=='zh' else 'Scholar profiles: ')+' · '.join(profiles(l))+'\n\n'
-        body+=block(lab(l,'direction'),D['research'],l,ordered=True,anchor='research-directions')
+        body+=block(lab(l,'direction'),D['research'],l,renderer=lambda r, lang: md(loc(r['title'],lang)),ordered=True,anchor='research-directions')
         journals=[r for r in rows('publications') if r['type']=='journal']
         # Retain legacy papers assigned to 'other' without showing an Other heading.
         categories=[c for c in D['publication_categories'] if str(c['id']).lower()!='other' and str(loc(c['title'],'zh')).strip() not in ('其他','其他研究') and str(loc(c['title'],'en')).strip().lower() not in ('other','other research')]

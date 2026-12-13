@@ -1,16 +1,16 @@
 - id: materials
   title:
-    zh: 钢材力学性能与本构建模
-    en: Mechanical Properties and Constitutive Modeling of Structural Steels
+    zh: 钢材力学性能
+    en: Mechanical Properties of Structural Steels
+- id: constitutive
+  title:
+    zh: 材料本构建模
+    en: Material Constitutive Modeling
 - id: components
   title:
-    zh: 构件非线性行为与滞回建模
-    en: Nonlinear Component Behavior and Hysteretic Modeling
+    zh: 构件非线性建模
+    en: Nonlinear Modeling of Structural Components
 - id: structures
   title:
-    zh: 钢结构抗震与智能计算
-    en: Seismic Behavior and Intelligent Computing of Steel Structures
-- id: other
-  title:
-    zh: 其他研究
-    en: Other Research
+    zh: 结构抗震与智能计算
+    en: Structural Response and Intelligent Computing
