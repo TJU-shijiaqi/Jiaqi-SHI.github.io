@@ -254,24 +254,81 @@ a.news-venue:hover, a.news-venue:focus-visible {
 }
 
 
-/* Institutional branding: muted steel-blue header and footer, white content. */
+/* Institutional branding: solid dark navy bands, white content. */
 :root {
-  --academic-band-light: #f5f8fa;
-  --academic-band-tint: #dfe9ef;
-  --academic-band-edge: #a8bdcb;
+  --academic-band: #20394b;
+  --academic-band-text: #f4f7f9;
+  --academic-band-muted: #dce5eb;
+  --academic-band-hover: #ffffff;
 }
-#quarto-header .navbar, .navbar {
-  background: linear-gradient(110deg, var(--academic-band-light) 0%, #eaf0f4 55%, var(--academic-band-tint) 100%) !important;
-  border-top: 3px solid #28465c;
-  border-bottom: 1px solid var(--academic-band-edge);
+#quarto-header, #quarto-header .navbar, .navbar {
+  background: var(--academic-band) !important;
+  background-image: none !important;
+  border: 0 !important;
+  --bs-navbar-color: var(--academic-band-text);
+  --bs-navbar-hover-color: var(--academic-band-hover);
+  --bs-navbar-active-color: var(--academic-band-hover);
+  --bs-navbar-brand-color: var(--academic-band-text);
+  --bs-navbar-toggler-border-color: #8194a2;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23f4f7f9' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  color: var(--academic-band-text) !important;
 }
+/* Header links must override the global dark-on-white link palette. */
+#quarto-header .navbar a[href],
+#quarto-header .navbar a[href]:link,
+#quarto-header .navbar a[href]:visited,
+#quarto-header .navbar .nav-link,
+#quarto-header .navbar .nav-link.active,
+#quarto-header .navbar .nav-link.show,
+.navbar .nav-link, .navbar .nav-link:visited,
+.navbar .nav-link.active, .navbar .nav-link.show {
+  color: var(--academic-band-text) !important;
+}
+#quarto-header .navbar a[href]:hover,
+#quarto-header .navbar a[href]:focus-visible,
+#quarto-header .navbar .nav-link:hover,
+#quarto-header .navbar .nav-link:focus-visible,
+.navbar .nav-link:hover, .navbar .nav-link:focus-visible {
+  color: var(--academic-band-hover) !important;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+#quarto-header .navbar .nav-link.active { font-weight: 600; }
+#quarto-header .navbar-toggler { color: var(--academic-band-text) !important; border-color: #8194a2; }
+#quarto-header .navbar-toggler-icon { background-image: var(--bs-navbar-toggler-icon-bg) !important; }
+#quarto-header #quarto-search,
+#quarto-header #quarto-search .aa-DetachedSearchButton,
+#quarto-header #quarto-search .aa-DetachedSearchButtonIcon,
+#quarto-header #quarto-search .aa-SubmitIcon,
+#quarto-header #quarto-search .aa-DetachedSearchButtonPlaceholder {
+  color: var(--academic-band-text) !important;
+}
+#quarto-header #quarto-search .aa-DetachedSearchButton { background: transparent; }
+#quarto-header #quarto-search svg { color: var(--academic-band-text) !important; }
+/* Keep dropdowns readable if Quarto uses a light dropdown surface. */
+#quarto-header .navbar .dropdown-menu a[href],
+#quarto-header .navbar .dropdown-menu a[href]:visited { color: var(--academic-link-color) !important; }
+#quarto-header .navbar .dropdown-menu a[href]:hover,
+#quarto-header .navbar .dropdown-menu a[href]:focus-visible { color: var(--academic-link-hover-color) !important; }
 .nav-footer, #quarto-footer {
-  background: linear-gradient(110deg, var(--academic-band-tint) 0%, #eaf0f4 52%, var(--academic-band-light) 100%) !important;
-  color: #405563;
-  border-top-color: var(--academic-band-edge);
+  background: var(--academic-band) !important;
+  background-image: none !important;
+  color: var(--academic-band-muted) !important;
+  border: 0 !important;
 }
-.nav-footer { border-top: 1px solid var(--academic-band-edge); border-bottom: 3px solid #28465c; }
-/* Actual logo images are optional; missing assets produce no blank slots. */
+.nav-footer .nav-footer-center, .nav-footer .nav-footer-left, .nav-footer .nav-footer-right {
+  color: var(--academic-band-muted) !important;
+}
+#quarto-footer a[href], #quarto-footer a[href]:link, #quarto-footer a[href]:visited,
+.nav-footer a[href], .nav-footer a[href]:link, .nav-footer a[href]:visited {
+  color: var(--academic-band-text) !important;
+}
+#quarto-footer a[href]:hover, #quarto-footer a[href]:focus-visible,
+.nav-footer a[href]:hover, .nav-footer a[href]:focus-visible {
+  color: var(--academic-band-hover) !important;
+  text-decoration: underline;
+}
+/* Preserve the supplied blue-and-white seal; mask only the square corners. */
 .academic-brand {
   display: inline-flex;
   flex: 0 0 auto;
@@ -284,15 +341,33 @@ a.news-venue:hover, a.news-venue:focus-visible {
 .academic-brand-link { display: inline-flex; align-items: center; text-decoration: none !important; }
 .academic-brand-logo {
   display: block;
-  height: 42px;
+  height: 44px;
   width: auto;
   max-width: 155px;
   object-fit: contain;
 }
-.academic-brand-aegis { max-width: 135px; }
-.academic-brand-link:focus-visible { outline: 2px solid #28465c; outline-offset: 3px; }
+.academic-brand-logo.academic-brand-tongji {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  max-width: none;
+  padding: 2px;
+  background: #fff;
+  border-radius: 50%;
+  clip-path: circle(50% at 50% 50%);
+  object-fit: contain;
+}
+.academic-brand-aegis {
+  max-width: 135px;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  background: #fff;
+  border-radius: 3px;
+}
+#quarto-header .academic-brand-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
 @media (max-width: 620px) {
   .academic-brand { gap: 8px; margin-inline-end: 8px; }
-  .academic-brand-logo { height: 32px; max-width: 102px; }
+  .academic-brand-logo { height: 34px; max-width: 102px; }
+  .academic-brand-logo.academic-brand-tongji { width: 34px; height: 34px; }
   .academic-brand-aegis { max-width: 88px; }
 }
