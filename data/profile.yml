@@ -13,7 +13,7 @@ institution:
 
 institution_url: 'https://www.tongji.edu.cn/'
 
-email: '2410431@tongji.edu.cn'
+email: 'jiaqishi@tongji.edu.cn'
 
 photo: 'assets/profile.png'
 
@@ -31,13 +31,12 @@ bio:
   zh: |
     我是史佳祺，现为[同济大学](https://www.tongji.edu.cn/)建筑工程系博士研究生，研究领域为结构智能计算。
 
-    我的研究兴趣包括人工智能驱动的结构计算、数据驱动的非线性建模，重点关注力学理论与工程知识增强的智能计算方法，以及深度学习与神经算子在材料、构件和结构多层级计算中的应用。
+    我的研究兴趣包括数据驱动的非线性建模、深度学习与神经算子在材料、构件和结构多层级计算中的应用。
 
   en: |
     I am Jiaqi Shi, a Ph.D. candidate in the Department of Structural Engineering at [Tongji University](https://www.tongji.edu.cn/). My research focuses on intelligent structural computing.
 
-    My research interests include AI-enabled structural computing and data-driven nonlinear modeling, with a particular focus on computational methods enhanced by mechanics theory and engineering knowledge, as well as the application of deep learning and neural operators to multilevel computation across materials, components, and structures.
-
+    My research interests include data-driven nonlinear modeling and the application of deep learning and neural operators to multilevel computational modeling of materials, components, and structures.
 # 补充个人资料
 college:
   zh: 土木工程学院
