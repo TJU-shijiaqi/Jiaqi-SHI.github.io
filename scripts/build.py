@@ -140,20 +140,21 @@ def education_entry(r,l):
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
 
 def experience_block(title, rr, l):
-    # Compact academic CV: one metadata paragraph, one optional description.
+    # A real unordered list: one bullet per experience, optional second paragraph.
     heading='\n\n## '+md(title)+'\n\n'
-    cards=[]
+    items=[]
     for r in rr:
         meta=b(loc(r['title'],l))
         if date(r,l):meta=md(date(r,l))+'　'+meta
         agency=loc(r.get('agency'),l)
         if agency:meta+=('，' if l=='zh' else ', ')+md(agency)
         meta+=('。' if l=='zh' else '.')
-        body='::: {.experience-meta}\n\n'+meta+'\n\n:::'
+        item='- '+meta
         if loc(r.get('detail'),l):
-            body+='\n\n::: {.experience-detail}\n\n'+linked_detail(r,l)+'\n\n:::'
-        cards.append(':::: {.research-experience}\n\n'+body+'\n\n::::')
-    return heading+('\n\n'.join(cards) if cards else '&nbsp;')+'\n'
+            detail=linked_detail(r,l)
+            item+='\n\n'+'\n'.join('    '+line if line else '' for line in detail.splitlines())
+        items.append(item)
+    return heading+('::: {.research-experience-list}\n\n'+'\n\n'.join(items)+'\n\n:::' if items else '&nbsp;')+'\n'
 
 def block(title, rr, l,level=2,renderer=entry,ordered=False,anchor=None):
     heading='\n\n'+'#'*level+' '+md(title)+(f' {{#{anchor}}}' if anchor else '')+'\n\n'
