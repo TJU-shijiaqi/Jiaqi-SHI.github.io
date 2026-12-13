@@ -1,17 +1,38 @@
 - start: '2024.09'
-  end: Present
+  end: 'Present'
   title:
-    zh: 同济大学
-    en: Tongji University
+    zh: '[同济大学](https://www.tongji.edu.cn/)，中国'
+    en: '[Tongji University](https://www.tongji.edu.cn/), China'
   detail:
-    zh: 土木工程学院，土木工程（结构工程方向），博士研究生；GPA：88.5/100；导师：王伟教授
-    en: 'College of Civil Engineering, Ph.D. student in Civil Engineering (Structural Engineering); GPA: 88.5/100; Supervisor:
-      Prof. Wei Wang'
+    zh: |
+      **博士研究生（直博）**
+
+      土木工程学院，建筑工程系
+    en: |
+      **Ph.D. Candidate (Direct Ph.D. Program)**
+
+      Department of Structural Engineering, College of Civil Engineering
+
 - start: '2020.09'
   end: '2024.06'
   title:
-    zh: 重庆大学
-    en: Chongqing University
+    zh: '[重庆大学](https://www.cqu.edu.cn/)，中国'
+    en: '[Chongqing University](https://www.cqu.edu.cn/), China'
   detail:
-    zh: 土木工程学院，土木工程，工学学士；GPA：3.65/4.0；综合排名：5/571
-    en: 'School of Civil Engineering, B.Eng. in Civil Engineering; GPA: 3.65/4.0; Overall Rank: 5/571'
+    zh: |
+      **工学学士**
+
+      土木工程学院
+    en: |
+      **Bachelor of Engineering (B.Eng.)**
+
+      School of Civil Engineering
+
+- start: '2017.09'
+  end: '2020.07'
+  title:
+    zh: 山西省长治市第一中学，中国
+    en: Changzhi No. 1 High School, Shanxi, China
+  detail:
+    zh: ''
+    en: ''
