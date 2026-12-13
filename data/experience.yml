@@ -40,8 +40,8 @@
     zh: 同济大学土木工程防灾减灾全国重点实验室
     en: State Key Laboratory of Disaster Reduction in Civil Engineering, Tongji University
   detail:
-    zh: 面向超高层建筑工程，开展高强钢焊后力学性能试验、空间分布规律分析及机器学习预测。相关成果发表于 Engineering Structures。
-    en: Experimental characterization, spatial analysis, and machine learning prediction of post-weld mechanical properties of high-strength steel for supertall buildings. Related findings were published in Engineering Structures.
+    zh: 面向实际超高层工程项目，开展高强钢十字型焊接接头材料力学性能试验、焊后性能空间分布规律分析及机器学习预测。相关成果发表于 Engineering Structures。
+    en: Experimental investigation, spatial analysis, and machine learning prediction of post-weld material mechanical properties of high-strength steel cruciform welded joints for an actual supertall building project. Related findings were published in Engineering Structures.
   detail_links:
   - label:
       zh: Engineering Structures
@@ -76,5 +76,16 @@
     zh: 重庆大学土木工程学院
     en: School of Civil Engineering, Chongqing University
   detail:
-    zh: 重庆市科研训练项目，主要研究平地及山地光伏板群风荷载分布规律与体型系数，项目获优秀结题。
+    zh: 重庆市科研训练项目，研究平地及山地光伏板群风荷载分布规律与体型系数，项目获优秀结题。
     en: Chongqing municipal research training project on wind load distributions and shape coefficients of photovoltaic arrays over flat and mountainous terrain. The project received an Excellent rating upon completion.
+- start: '2021.09'
+  end: '2022.06'
+  title:
+    zh: 高压水射流建筑绿拆智能机器人
+    en: Intelligent Robotic System for Green Building Demolition Using High-Pressure Water Jets
+  agency:
+    zh: 重庆大学大学生创业基地
+    en: Student Entrepreneurship Base, Chongqing University
+  detail:
+    zh: 重庆市大学生创新创业项目，研究基于高压水射流技术的绿色低碳建筑破拆方法及智能机器人，项目获优秀结题。
+    en: Chongqing municipal student innovation and entrepreneurship project on green and low-carbon building demolition using high-pressure water jets and intelligent robotics. The project received an Excellent rating upon completion.
