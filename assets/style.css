@@ -143,3 +143,41 @@ body:has(.home-grid) main#quarto-document-content {
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+
+
+/* Publication citations: black bold italic venues and compact outlined links. */
+.publication-venue, .publication-venue strong, .publication-venue em {
+  color: #000 !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+}
+.publication-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  vertical-align: baseline;
+  margin-inline-start: 5px;
+}
+a.publication-link, a.publication-link:link, a.publication-link:visited {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 3px 12px;
+  border: 1px solid #28465c;
+  border-radius: 5px;
+  color: #203d52 !important;
+  background: transparent;
+  font-size: .88em;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  line-height: 1.25;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+a.publication-link:hover, a.publication-link:focus-visible {
+  color: #142e42 !important;
+  background: #edf2f5;
+  border-color: #142e42;
+  text-decoration: none !important;
+}
+a.publication-link:focus-visible { outline: 2px solid #28465c; outline-offset: 2px; }
