@@ -2,10 +2,10 @@
   type: journal
   year: 2026
   title:
-    zh: Machine-learning assisted prediction of the heat-affected material mechanical properties of Q550GJC high strength
-      steel thick-plate in cruciform welded joints
-    en: Machine-learning assisted prediction of the heat-affected material mechanical properties of Q550GJC high strength
-      steel thick-plate in cruciform welded joints
+    zh: Machine-learning assisted prediction of the heat-affected material mechanical
+      properties of Q550GJC high strength steel thick-plate in cruciform welded joints
+    en: Machine-learning assisted prediction of the heat-affected material mechanical
+      properties of Q550GJC high strength steel thick-plate in cruciform welded joints
   authors:
     zh:
     - Shi, J.
@@ -23,7 +23,7 @@
     en: Engineering Structures
   volume: '353'
   pages: '122336'
-  doi: ''
+  doi: 10.1016/j.engstruct.2026.122336
   status: published
   featured: true
   language: en
@@ -31,12 +31,16 @@
   code: ''
   data: ''
   category: materials
+  publication_date: 2026.04.15
+  news: true
+  pdf_access_url: https://www.sciencedirect.com/science/article/abs/pii/S014102962600249X
 - id: shi2026lstm
   type: journal
   year: 2026
   title:
     zh: 基于LSTM的自复位中心支撑钢框架地震响应预测
-    en: Prediction of Seismic Response for Self-Centering Braced Steel Frames Based on LSTM
+    en: Prediction of Seismic Response for Self-Centering Braced Steel Frames Based
+      on LSTM
   authors:
     zh:
     - 史佳祺
@@ -54,7 +58,7 @@
     en: Structural Engineers
   volume: 42(2)
   pages: 69–82
-  doi: ''
+  doi: 10.15935/j.cnki.jggcs.202602.0008
   status: published
   featured: true
   language: zh
@@ -62,12 +66,18 @@
   code: ''
   data: ''
   category: structures
+  news: true
+  publication_date: 2026.04.28
+  url: https://stru-en.tongji.edu.cn/CN/10.15935/j.cnki.jggcs.202602.0008
+  pdf_access_url: https://stru-en.tongji.edu.cn/CN/10.15935/j.cnki.jggcs.202602.0008
 - id: shi2025icces
   type: conference
-  year: 2025
+  year: 2026
   title:
-    zh: A LSTM-based method for predicting seismic displacement response of self-centering braced steel frame structures
-    en: A LSTM-based method for predicting seismic displacement response of self-centering braced steel frame structures
+    zh: A LSTM-Based Method for Predicting Seismic Displacement Response of Self-centering
+      Braced Steel Frame Structures
+    en: A LSTM-Based Method for Predicting Seismic Displacement Response of Self-centering
+      Braced Steel Frame Structures
   authors:
     zh:
     - Shi, J.
@@ -79,13 +89,20 @@
   venue:
     zh: ICCES 2025
     en: ICCES 2025
-  detail:
-    zh: 2025年5月25–29日，中国长沙；全文发表，口头报告。
-    en: Changsha, China, May 25–29, 2025; full paper published and oral presentation.
-  doi: ''
+  volume: '187'
+  pages: 1312–1318
+  doi: 10.1007/978-3-031-96732-0_98
   status: published
   language: en
+  publication_date: 2025.10.22
+  detail:
+    zh: Computational and Experimental Simulations in Engineering, Mechanisms and
+      Machine Science, Springer. 2025年5月25–29日，中国长沙（全文发表，口头报告）。
+    en: Computational and Experimental Simulations in Engineering, Mechanisms and
+      Machine Science, Springer. May 25–29, 2025, Changsha, China (Full Paper Published;
+      Oral Presentation).
   pdf: ''
   code: ''
   data: ''
-  news: false
+  news: true
+  pdf_access_url: https://link.springer.com/chapter/10.1007/978-3-031-96732-0_98
