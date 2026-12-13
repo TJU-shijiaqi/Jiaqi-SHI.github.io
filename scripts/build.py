@@ -181,6 +181,14 @@ def award_entry(r,l):
     # Plain text for honors, scholarships and competitions; no automatic bold.
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),*(loc(r.get(k),l) for k in ('agency','number','detail','role','rank','contribution'))) if v)
 
+def home_award_entry(r,l):
+    # Home-only overrides preserve the complete records on the honors page.
+    h=r.get('home') or {}
+    d=h.get('date') or date(r,l)
+    t=loc(h.get('title') or r['title'],l)
+    agency=loc(h.get('agency') or r.get('agency'),l)
+    return '　'.join(v for v in (b(d) if d else '',b(t) if t else '',md(agency) if agency else '') if v)
+
 def project_entry(r,l):
     # Plain text for project entries only; keep the numbered list.
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),*(loc(r.get(k),l) for k in ('agency','number','detail','role','rank','contribution'))) if v)
@@ -244,10 +252,10 @@ def home(l):
     photo_alt = '个人免冠照' if l=='zh' else 'Profile photograph'
     photo = ('<img class="profile-photo" src="'+html.escape(url(P['photo']),quote=True)+'" alt="'+photo_alt+'" decoding="async">') if P.get('photo') else '<div class="profile-photo-placeholder" role="img" aria-label="'+photo_alt+'"></div>'
     side='\n\n'.join([photo,'::: {.profile-name}\n'+b(loc(P['name'],l))+'\n:::',md(loc(P['position'],l)),link(loc(P['institution'],l),P['institution_url']) if P.get('institution_url') else md(loc(P['institution'],l)), '\n\n'.join(profiles(l,True))])
-    featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
+    featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:(r.get('home') or {}).get('order',999))
     bio_label='个人简介' if l=='zh' else 'About'
     sections=[(lab(l,'news'),'recent-news',news(l)),(lab(l,'education'),'education',rows('education')),('荣誉与奖项' if l=='zh' else 'Honors & Awards','honors-awards',featured),('学术服务' if l=='zh' else 'Academic Service','academic-service',[r for r in rows('services') if r.get('featured',True)][:8])]
-    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else news_entry if a=='recent-news' else award_entry if a=='honors-awards' else entry) for t,a,rr in sections)
+    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else news_entry if a=='recent-news' else home_award_entry if a=='honors-awards' else entry) for t,a,rr in sections)
     return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n:::::\n'
 
 def page(k,l):
