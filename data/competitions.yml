@@ -2,15 +2,16 @@
   level: national
   title:
     zh: 第九届全国大学生钢结构创新竞赛，一等奖
-    en: 9th National College Student Steel Structure Innovation Competition, First Prize
+    en: 9th National College Student Steel Structure Innovation Competition, First
+      Prize
   featured: true
   news: false
   home:
     order: 7
     date: '2024'
     title:
-      zh: 第九届全国大学生钢结构创新竞赛一等奖
-      en: First Prize, 9th National College Student Steel Structure Innovation Competition
+      zh: 全国大学生钢结构创新竞赛一等奖
+      en: First Prize, National College Student Steel Structure Innovation Competition
     agency:
       zh: 中国钢结构协会
       en: China Steel Construction Society
@@ -18,15 +19,16 @@
   level: national
   title:
     zh: 第十四届全国周培源大学生力学竞赛，三等奖
-    en: 14th National Zhou Peiyuan Mechanics Competition for College Students, Third Prize
+    en: 14th National Zhou Peiyuan Mechanics Competition for College Students, Third
+      Prize
   featured: true
   news: false
   home:
     order: 8
     date: '2023'
     title:
-      zh: 第十四届全国周培源大学生力学竞赛三等奖
-      en: Third Prize, 14th National Zhou Peiyuan Mechanics Competition for College Students
+      zh: 全国周培源大学生力学竞赛三等奖
+      en: Third Prize, National Zhou Peiyuan Mechanics Competition for College Students
     agency:
       zh: 中国力学学会
       en: Chinese Society of Theoretical and Applied Mechanics
@@ -41,8 +43,8 @@
     order: 9
     date: '2021'
     title:
-      zh: 第十三届全国大学生数学竞赛二等奖
-      en: Second Prize, 13th Chinese Mathematics Competition
+      zh: 全国大学生数学竞赛二等奖
+      en: Second Prize, Chinese Mathematics Competition
     agency:
       zh: 中国数学会
       en: Chinese Mathematical Society
@@ -50,7 +52,8 @@
   level: provincial
   title:
     zh: 第十四届全国周培源大学生力学竞赛（重庆赛区），一等奖
-    en: 14th National Zhou Peiyuan Mechanics Competition for College Students (Chongqing Division), First Prize
+    en: 14th National Zhou Peiyuan Mechanics Competition for College Students (Chongqing
+      Division), First Prize
   featured: false
   news: false
 - date: '2022'
@@ -64,7 +67,8 @@
   level: provincial
   title:
     zh: 第八届中国国际“互联网+”大学生创新创业大赛重庆赛区，铜奖
-    en: 8th China International College Students’ Internet+ Innovation and Entrepreneurship Competition (Chongqing Division), Bronze Award
+    en: 8th China International College Students’ Internet+ Innovation and Entrepreneurship
+      Competition (Chongqing Division), Bronze Award
   featured: false
   news: false
 - date: '2022'
