@@ -69,6 +69,15 @@ def validate():
             if not loc(r.get('venue'),'zh'):raise ValueError(f'Missing venue: {i}')
         if doi(r) and not re.fullmatch(r'10\.\d{4,9}/\S+',doi(r)):raise ValueError(f'Invalid DOI: {i}')
         for key in ('pdf','code','data','url'): check_url(r.get(key),True)
+    for r in D['experience']:
+        links=r.get('detail_links',[])
+        if not isinstance(links,list):raise ValueError('experience detail_links must be a list')
+        for item in links:
+            if not isinstance(item,dict) or not item.get('url'):raise ValueError('Missing experience detail link URL')
+            check_url(item['url'])
+            for l in L:
+                label=loc(item.get('label'),l)
+                if not label or label not in loc(r.get('detail'),l):raise ValueError(f'Experience link label not found: {label}')
     for r in D['news']:
         if r.get('publication') and r['publication'] not in seen:raise ValueError('Unknown news publication')
     for k,allowed in [('honors',['title','scholarship']),('competitions',['national','provincial','university','other'])]:
@@ -104,6 +113,18 @@ def publication(r,l):
     for k,t in [('pdf','PDF'),('code','Code'),('data','Data'),('url','链接' if l=='zh' else 'Link')]:
         if r.get(k):ll.append(link(t,r[k]))
     return s+(' '+ ' · '.join(ll) if ll else '')
+def linked_detail(r,l):
+    text=loc(r.get('detail'),l)
+    targets={loc(item['label'],l):item['url'] for item in r.get('detail_links',[]) if loc(item.get('label'),l)}
+    if not targets:return md(text)
+    pattern=re.compile('|'.join(re.escape(label) for label in sorted(targets,key=len,reverse=True)))
+    parts=[]; pos=0
+    for match in pattern.finditer(text):
+        parts.extend((md(text[pos:match.start()]),link(match.group(),targets[match.group()])))
+        pos=match.end()
+    parts.append(md(text[pos:]))
+    return ''.join(parts)
+
 def entry(r,l):
     parts=[b(date(r,l))] if date(r,l) else []
     title=loc(r['title'],l); paper=next((p for p in D['publications'] if p['id']==r.get('publication')),None)
@@ -111,7 +132,7 @@ def entry(r,l):
     else:parts.append(b(title) if not r.get('publication') else md(title))
     for k in ('agency','number','detail','role','rank','contribution'):
         v=loc(r.get(k),l)
-        if v:parts.append(md(v))
+        if v:parts.append(linked_detail(r,l) if k=='detail' and r.get('detail_links') else md(v))
     return '　'.join(parts)
 def education_entry(r,l):
     return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
