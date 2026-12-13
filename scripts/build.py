@@ -113,6 +113,9 @@ def entry(r,l):
         v=loc(r.get(k),l)
         if v:parts.append(md(v))
     return '　'.join(parts)
+def education_entry(r,l):
+    return '　'.join(md(v) for v in (date(r,l),loc(r['title'],l),loc(r.get('detail'),l)) if v)
+
 def block(title, rr, l,level=2,renderer=entry,ordered=False,anchor=None):
     heading='\n\n'+'#'*level+' '+md(title)+(f' {{#{anchor}}}' if anchor else '')+'\n\n'
     return heading+('\n\n'.join(('1. ' if ordered else '- ')+renderer(r,l) for r in rr) if rr else '&nbsp;')+'\n'
@@ -137,7 +140,7 @@ def home(l):
     featured=sorted([r for k in ('honors','competitions') for r in D[k] if r.get('featured') is True],key=lambda r:str(r.get('date') or r.get('year') or ''),reverse=True)[:8]
     bio_label='个人简介' if l=='zh' else 'About'
     sections=[(lab(l,'news'),'recent-news',news(l)),(lab(l,'education'),'education',rows('education')),('荣誉与奖项' if l=='zh' else 'Honors & Awards','honors-awards',featured),('学术服务' if l=='zh' else 'Academic Service','academic-service',[r for r in rows('services') if r.get('featured',True)][:8])]
-    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a) for t,a,rr in sections)
+    main='## '+bio_label+' {#about}\n\n'+(loc(P['bio'],l) or '&nbsp;')+''.join(block(t,rr,l,anchor=a,renderer=education_entry if a=='education' else entry) for t,a,rr in sections)
     return '::::: {.home-grid}\n\n:::: {.profile-side}\n\n'+side+'\n\n::::\n\n:::: {.home-body}\n\n'+main+'\n\n::::\n\n:::::\n'
 
 def page(k,l):
@@ -162,7 +165,7 @@ def page(k,l):
     elif k=='honors':
         body=''.join(block(lab(l,t),[r for r in rows('honors') if r['type']==t],l) for t in ('title','scholarship'))
         body+=group(lab(l,'competitions'),[block(lab(l,t),[r for r in rows('competitions') if r['level']==t],l,3) for t in ('national','provincial','university','other') if any(r['level']==t for r in D['competitions'])],l)
-    else:body=block(lab(l,'education'),rows('education'),l)+block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
+    else:body=block(lab(l,'education'),rows('education'),l,renderer=education_entry)+block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
     meta={'title':loc(P['name'],l) if k=='index' else lab(l,k),'toc':k!='index','page-layout':'full' if k=='index' else 'article'}
     return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+'\n'
 def prepare():
