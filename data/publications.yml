@@ -34,6 +34,36 @@
   publication_date: 2026.04.15
   news: true
   pdf_access_url: https://www.sciencedirect.com/science/article/abs/pii/S014102962600249X
+- id: wang2026jbs_welding
+  type: journal
+  year: 2026
+  category: materials
+  title:
+    zh: Q550GJC高强钢十字型焊接接头材料力学性能试验与智能预测研究
+    en: Experimental investigation and intelligent prediction of material mechanical properties of Q550GJC high-strength steel
+      cruciform welded joints
+  authors:
+    zh:
+    - 王伟
+    - 史佳祺*
+    - 赵一青
+    - 曹阳
+    en:
+    - Wang, W.
+    - Shi, J.*
+    - Zhao, Y.
+    - Cao, Y.
+  self_index: 1
+  venue:
+    zh: 建筑结构学报
+    en: Journal of Building Structures
+  status: under_review
+  language: zh
+  doi: ''
+  pdf: ''
+  code: ''
+  data: ''
+  news: false
 - id: shi2026lstm
   type: journal
   year: 2026
