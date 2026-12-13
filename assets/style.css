@@ -1,6 +1,6 @@
-:root{--bs-body-color:#292d32;--bs-link-color:#245d82;--bs-link-hover-color:#123b58}
+:root{--bs-body-color:#292d32;--bs-link-color:#28465c;--bs-link-hover-color:#142e42}
 body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.7}
-.navbar{background:#fff!important;border-bottom:1px solid #e2e5e8}.navbar .nav-link{color:#273b4a!important}.navbar .nav-link.active{font-weight:600;color:#245d82!important}.navbar .navbar-nav.navbar-nav-scroll{flex-wrap:wrap}.navbar .navbar-collapse{justify-content:flex-end}
+.navbar{background:#fff!important;border-bottom:1px solid #e2e5e8}.navbar .nav-link{color:#273b4a!important}.navbar .nav-link.active{font-weight:600;color:#28465c!important}.navbar .navbar-nav.navbar-nav-scroll{flex-wrap:wrap}.navbar .navbar-collapse{justify-content:flex-end}
 #quarto-content{padding-top:1rem}h1{font-size:2rem;font-weight:650}h2{font-size:1.4rem;font-weight:600;margin-top:1.8rem;border-bottom:1px solid #e1e5e8;padding-bottom:.35rem}h3{font-size:1.1rem;font-weight:600;margin-top:1.2rem}a{text-decoration:none}a:hover{text-decoration:underline}
 .home-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px;max-width:1040px;margin:24px auto 0;align-items:start}.profile-side{font-size:.94rem;overflow-wrap:anywhere}.profile-side img,.profile-photo-placeholder{display:block;max-width:100%;border-radius:2px}.profile-photo-placeholder{width:100%;max-width:200px;aspect-ratio:3/4;background:#f5f6f7;border:1px solid #e2e5e8}.profile-side p{margin-bottom:.6rem}.home-body h2{margin-top:1.6rem}.home-body h2:first-child,.home-body>section:first-child>h2:first-child{margin-top:0}body:has(.home-grid) #title-block-header{display:none}.home-body h2{scroll-margin-top:90px}li{padding-bottom:.28rem}#TOC{font-size:.9rem}.nav-footer{border-top:1px solid #e1e5e8;color:#66717a;font-size:.85rem}
 @media(max-width:1100px){.home-grid{grid-template-columns:180px minmax(0,1fr);gap:24px}}
@@ -181,3 +181,74 @@ a.publication-link:hover, a.publication-link:focus-visible {
   text-decoration: none !important;
 }
 a.publication-link:focus-visible { outline: 2px solid #28465c; outline-offset: 2px; }
+
+/* Site-wide academic link palette. Keep typography and layout unchanged. */
+:root {
+  --academic-link-color: #28465c;
+  --academic-link-hover-color: #142e42;
+  --bs-link-color: #28465c;
+  --bs-link-color-rgb: 40, 70, 92;
+  --bs-link-hover-color: #142e42;
+  --bs-link-hover-color-rgb: 20, 46, 66;
+  --quarto-link-color: #28465c;
+}
+/* Apply to ordinary links, profile, email, scholarly profiles and footer. */
+a[href], a[href]:link, a[href]:visited {
+  color: var(--academic-link-color) !important;
+}
+a[href]:hover, a[href]:focus-visible {
+  color: var(--academic-link-hover-color) !important;
+}
+/* Quarto/Bootstrap navigation and right-hand table of contents. */
+.navbar .nav-link,
+.navbar .nav-link:visited,
+.navbar .nav-link.active,
+.navbar .nav-link.show,
+#TOC a,
+#TOC a:visited,
+#TOC a.active,
+#TOC .nav-link.active,
+.sidebar nav[role="doc-toc"] ul li a,
+.sidebar nav[role="doc-toc"] ul li a.active {
+  color: var(--academic-link-color) !important;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible,
+#TOC a:hover,
+#TOC a:focus-visible,
+.sidebar nav[role="doc-toc"] ul li a:hover,
+.sidebar nav[role="doc-toc"] ul li a:focus-visible {
+  color: var(--academic-link-hover-color) !important;
+}
+#TOC a.active,
+#TOC .nav-link.active,
+.sidebar nav[role="doc-toc"] ul li a.active {
+  border-left-color: var(--academic-link-color) !important;
+}
+/* Explicitly keep publication controls and venue links in the same palette. */
+a.publication-link, a.publication-link:link, a.publication-link:visited {
+  color: var(--academic-link-color) !important;
+  border-color: var(--academic-link-color);
+}
+a.publication-link:hover, a.publication-link:focus-visible {
+  color: var(--academic-link-hover-color) !important;
+  border-color: var(--academic-link-hover-color);
+}
+.research-experience-list a.experience-venue,
+.research-experience-list a.experience-venue:link,
+.research-experience-list a.experience-venue:visited,
+a.news-venue, a.news-venue:link, a.news-venue:visited {
+  color: var(--academic-link-color) !important;
+  font-style: italic !important;
+}
+.research-experience-list a.experience-venue:hover,
+.research-experience-list a.experience-venue:focus-visible,
+a.news-venue:hover, a.news-venue:focus-visible {
+  color: var(--academic-link-hover-color) !important;
+}
+/* Publication venue names themselves remain black, bold and italic. */
+.publication-venue, .publication-venue strong, .publication-venue em {
+  color: #000 !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+}
