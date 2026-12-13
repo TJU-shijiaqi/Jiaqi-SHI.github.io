@@ -252,3 +252,47 @@ a.news-venue:hover, a.news-venue:focus-visible {
   font-weight: 700 !important;
   font-style: italic !important;
 }
+
+
+/* Institutional branding: muted steel-blue header and footer, white content. */
+:root {
+  --academic-band-light: #f5f8fa;
+  --academic-band-tint: #dfe9ef;
+  --academic-band-edge: #a8bdcb;
+}
+#quarto-header .navbar, .navbar {
+  background: linear-gradient(110deg, var(--academic-band-light) 0%, #eaf0f4 55%, var(--academic-band-tint) 100%) !important;
+  border-top: 3px solid #28465c;
+  border-bottom: 1px solid var(--academic-band-edge);
+}
+.nav-footer, #quarto-footer {
+  background: linear-gradient(110deg, var(--academic-band-tint) 0%, #eaf0f4 52%, var(--academic-band-light) 100%) !important;
+  color: #405563;
+  border-top-color: var(--academic-band-edge);
+}
+.nav-footer { border-top: 1px solid var(--academic-band-edge); border-bottom: 3px solid #28465c; }
+/* Actual logo images are optional; missing assets produce no blank slots. */
+.academic-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  margin-inline-end: 18px;
+  line-height: 1;
+  min-width: 0;
+}
+.academic-brand-link { display: inline-flex; align-items: center; text-decoration: none !important; }
+.academic-brand-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  max-width: 155px;
+  object-fit: contain;
+}
+.academic-brand-aegis { max-width: 135px; }
+.academic-brand-link:focus-visible { outline: 2px solid #28465c; outline-offset: 3px; }
+@media (max-width: 620px) {
+  .academic-brand { gap: 8px; margin-inline-end: 8px; }
+  .academic-brand-logo { height: 32px; max-width: 102px; }
+  .academic-brand-aegis { max-width: 88px; }
+}
