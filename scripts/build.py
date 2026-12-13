@@ -284,6 +284,30 @@ def page(k,l):
     else:body=block(lab(l,'education'),rows('education'),l,renderer=education_entry)+experience_block(lab(l,'work'),rows('experience'),l)+block(lab(l,'services'),rows('services'),l)
     meta={'title':loc(P['name'],l) if k=='index' else lab(l,k),'toc':k!='index','page-layout':'full' if k=='index' else 'article'}
     return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_keys=False)+'---\n\n'+body+'\n'
+def branding_asset(key):
+    # Optional original logos: use an explicit profile setting, or detect a standard filename.
+    config=P.get('logos') or {}
+    explicit=config.get(key) if isinstance(config,dict) else None
+    names=[str(explicit)] if explicit else []
+    stem={'tongji':'tongji-logo','aegis':'aegis-logo','favicon':'favicon'}[key]
+    names+=['assets/'+stem+ext for ext in ('.svg','.png','.webp','.jpg','.jpeg','.ico')]
+    for name in names:
+        p=Path(name)
+        if not p.is_absolute() and '..' not in p.parts and name.startswith('assets/') and p.suffix.lower() in ('.svg','.png','.webp','.jpg','.jpeg','.ico') and (ROOT/p).is_file():
+            return p.as_posix()
+    return ''
+
+def branding_markup(l):
+    entries=[]
+    for key,alt in [('tongji','同济大学' if l=='zh' else 'Tongji University'),('aegis','AEGIS 研究组' if l=='zh' else 'AEGIS Research Group')]:
+        src=branding_asset(key)
+        if not src:continue
+        img='<img class="academic-brand-logo academic-brand-'+key+'" src="'+html.escape(url(src),quote=True)+'" alt="'+html.escape(alt,quote=True)+'">'
+        if key=='tongji' and P.get('institution_url'):
+            img='<a class="academic-brand-link" href="'+html.escape(P['institution_url'],quote=True)+'" aria-label="'+html.escape(alt,quote=True)+'">'+img+'</a>'
+        entries.append(img)
+    return '<div class="academic-brand" role="group" aria-label="'+('机构标识' if l=='zh' else 'Institutional logos')+'">'+''.join(entries)+'</div>' if entries else ''
+
 def prepare():
     if WORK.exists():shutil.rmtree(WORK)
     WORK.mkdir()
@@ -296,8 +320,28 @@ def prepare():
         # Absolute path is deliberately avoided: project Pages lives below a repo subpath.
         # JS changes the language link to the corresponding page, not only the other home.
         script=f'''<script>document.addEventListener('DOMContentLoaded',function(){{const a=[...document.querySelectorAll('.navbar a')].find(x=>x.textContent.trim()==={switch!r});if(a){{const page=location.pathname.split('/').pop()||'index.html';a.setAttribute('href','../{other}/'+page);}}}});</script>'''
+        # A template keeps the real logos out of the page until a navbar exists.
+        # Relative paths are valid on all four pages of each language site.
+        brand=branding_markup(l)
+        if brand:
+            script+='\n<template id="academic-brand-template">'+brand+'</template>\n'
+            script+="""<script>
+(function(){
+  function mountAcademicBrand(){
+    const navbar=document.querySelector('#quarto-header nav.navbar') || document.querySelector('nav.navbar');
+    const template=document.getElementById('academic-brand-template');
+    if(!navbar || !template || navbar.querySelector('.academic-brand')) return;
+    const container=navbar.querySelector('.navbar-container') || navbar.querySelector('.container-fluid') || navbar;
+    container.prepend(template.content.cloneNode(true));
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mountAcademicBrand);
+  else mountAcademicBrand();
+})();
+</script>"""
         (base/'switch.html').write_text(script,encoding='utf-8')
         cfg={'project':{'type':'website','output-dir':'_site','render':[k+'.qmd' for k in NAV],'resources':[x+'/' for x in ('assets','papers') if (base/x).exists()]},'lang':'zh-CN' if l=='zh' else 'en','website':{'title':loc(P['name'],l),'search':True,'navbar':{'title':False,'background':'light','right':[{'text':lab(l,k),'href':k+'.qmd'} for k in NAV]+[{'text':switch,'href':'../'+other+'/index.html'}]},'page-footer':{'center':('网页更新时间：' if l=='zh' else 'Last updated: ')+updated}},'format':{'html':{'theme':'cosmo','css':'assets/style.css','toc':True,'toc-depth':3,'toc-location':'right','toc-title':'该页面内容' if l=='zh' else 'On this page','smooth-scroll':True,'include-after-body':'switch.html','grid':{'body-width':'850px','margin-width':'220px'}}}}
+        favicon=branding_asset('favicon')
+        if favicon:cfg['website']['favicon']=favicon
         (base/'_quarto.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False),encoding='utf-8')
         for k in NAV:(base/(k+'.qmd')).write_text(page(k,l),encoding='utf-8')
 def build():
