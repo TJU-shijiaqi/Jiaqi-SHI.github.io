@@ -1,28 +1,78 @@
+# 个人资料 / Personal profile
 name:
   zh: 史佳祺
   en: Jiaqi Shi
+
 position:
-  zh: 博士候选人
+  zh: 博士研究生
   en: Ph.D. Candidate
-bio:
-  zh: '我是史佳祺，[同济大学](https://www.tongji.edu.cn/)建筑工程系博士候选人，主要从事钢结构智能计算与计算力学研究。
 
-
-    我的研究兴趣包括钢材力学性能与本构建模、结构非线性计算以及人工智能在结构工程中的应用。'
-  en: 'I am Jiaqi Shi, a Ph.D. candidate in Structural Engineering at [Tongji University](https://www.tongji.edu.cn/). My
-    research focuses on intelligent computational methods for steel structures and computational mechanics.
-
-
-    My research interests include the mechanical properties and constitutive modeling of structural steels, nonlinear structural
-    analysis, and artificial intelligence in structural engineering.'
-email: ''
-photo: 'assets/profile.png'
-github: https://github.com/TJU-shijiaqi
-scholar: ''
-orcid: ''
-researchgate: ''
-repository: TJU-shijiaqi/Jiaqi-SHI.github.io
 institution:
   zh: 同济大学
   en: Tongji University
-institution_url: https://www.tongji.edu.cn/
+
+institution_url: 'https://www.tongji.edu.cn/'
+
+email: '2410431@tongji.edu.cn'
+
+photo: 'assets/profile.png.png'
+
+# 学术主页
+scholar: 'https://scholar.google.com/citations?user=qEkMIcgAAAAJ'
+orcid: ''
+researchgate: 'https://www.researchgate.net/profile/Jiaqi-Shi-27'
+
+# 网站构建配置，不在公开网页展示
+repository: 'TJU-shijiaqi/Jiaqi-SHI.github.io'
+github: ''
+
+# 个人简介
+bio:
+  zh: |
+    我是史佳祺，现为[同济大学](https://www.tongji.edu.cn/)建筑工程系博士研究生，研究领域为结构智能计算。
+
+    我的研究兴趣包括人工智能驱动的结构计算、数据驱动的非线性建模，重点关注力学理论与工程知识增强的智能计算方法，以及深度学习与神经算子在材料、构件和结构多层级计算中的应用。
+
+  en: |
+    I am Jiaqi Shi, a Ph.D. candidate in the Department of Structural Engineering at [Tongji University](https://www.tongji.edu.cn/). My research focuses on intelligent structural computing.
+
+    My research interests include AI-enabled structural computing and data-driven nonlinear modeling, with a particular focus on computational methods enhanced by mechanics theory and engineering knowledge, as well as the application of deep learning and neural operators to multilevel computation across materials, components, and structures.
+
+# 补充个人资料
+college:
+  zh: 土木工程学院
+  en: College of Civil Engineering
+
+department:
+  zh: 建筑工程系
+  en: Department of Structural Engineering
+
+major:
+  zh: 结构工程
+  en: Structural Engineering
+
+research_group:
+  zh: 钢结构与轻型结构研究组
+  en: Steel and Lightweight Structures
+
+laboratory:
+  zh: 土木工程防灾减灾全国重点实验室
+  en: State Key Laboratory of Disaster Reduction in Civil Engineering
+
+supervisor:
+  zh: 王伟教授
+  en: Prof. Wei Wang
+
+office:
+  zh: 同济大学土木大楼 A815
+  en: Room A815, Civil Engineering Building
+
+address:
+  zh: 上海市四平路1239号同济大学，200092
+  en: '1239 Siping Road, Shanghai 200092, China'
+
+# 机构图标预留
+logos:
+  tongji: ''
+  aegis: ''
+  laboratory: ''
