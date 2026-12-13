@@ -1,20 +1,50 @@
 - date: '2024'
   level: national
   title:
-    zh: 全国大学生钢结构创新竞赛一等奖
-    en: First Prize, National Steel Structure Innovation Competition for University Students
-  agency:
-    zh: 中国钢结构协会
-    en: China Steel Construction Society (CSCS)
+    zh: 第九届全国大学生钢结构创新竞赛，一等奖
+    en: 9th National College Student Steel Structure Innovation Competition, First Prize
   featured: true
   news: false
 - date: '2023'
   level: national
   title:
-    zh: 全国周培源大学生力学竞赛三等奖
-    en: Third Prize, National Zhou Peiyuan Competition on Mechanics
-  agency:
-    zh: 中国力学学会
-    en: Chinese Society of Theoretical and Applied Mechanics (CSTAM)
+    zh: 第十四届全国周培源大学生力学竞赛，三等奖
+    en: 14th National Zhou Peiyuan Mechanics Competition for College Students, Third Prize
   featured: true
+  news: false
+- date: '2021'
+  level: national
+  title:
+    zh: 第十三届全国大学生数学竞赛，二等奖
+    en: 13th Chinese Mathematics Competition, Second Prize
+  featured: true
+  news: false
+- date: '2023'
+  level: provincial
+  title:
+    zh: 第十四届全国周培源大学生力学竞赛（重庆赛区），一等奖
+    en: 14th National Zhou Peiyuan Mechanics Competition for College Students (Chongqing Division), First Prize
+  featured: false
+  news: false
+- date: '2022'
+  level: provincial
+  title:
+    zh: 第二届重庆市大学生力学竞赛，一等奖
+    en: 2nd Chongqing College Student Mechanics Competition, First Prize
+  featured: false
+  news: false
+- date: '2022'
+  level: provincial
+  title:
+    zh: 第八届中国国际“互联网+”大学生创新创业大赛重庆赛区，铜奖
+    en: 8th China International College Students’ Internet+ Innovation and Entrepreneurship Competition (Chongqing
+      Division), Bronze Award
+  featured: false
+  news: false
+- date: '2022'
+  level: provincial
+  title:
+    zh: 第四届重庆市大学生结构设计竞赛，优秀奖
+    en: 4th Chongqing College Student Structural Design Competition, Excellence Award
+  featured: false
   news: false

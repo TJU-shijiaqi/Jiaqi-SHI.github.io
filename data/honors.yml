@@ -1,52 +1,91 @@
-- date: '2025'
+- date: '2024'
   type: title
   title:
-    zh: 优秀学生干部
-    en: Excellent Student Cadre
-  agency:
-    zh: 同济大学
-    en: Tongji University
+    zh: 重庆大学优秀毕业生
+    en: Outstanding Graduate, Chongqing University
   featured: true
   news: false
 - date: '2023'
   type: title
   title:
-    zh: 优秀学生
-    en: Outstanding Student
-  agency:
-    zh: 重庆市教育委员会
-    en: Chongqing Municipal Education Commission
+    zh: 重庆市三好学生
+    en: Outstanding Student of Chongqing Municipality
   featured: true
   news: false
-- start: '2021'
-  end: '2024'
+- date: '2023'
+  type: title
+  title:
+    zh: 重庆大学学生标兵（首届）
+    en: Exemplary Student Award (Inaugural Selection), Chongqing University
+  featured: true
+  news: false
+- date: '2023'
+  type: title
+  title:
+    zh: 重庆大学优秀学生干部
+    en: Outstanding Student Leader, Chongqing University
+  featured: false
+  news: false
+- date: '2022'
+  type: title
+  title:
+    zh: 重庆大学学生科技学术创新先进个人
+    en: Outstanding Individual in Scientific and Academic Innovation, Chongqing University
+  featured: false
+  news: false
+- date: '2022'
+  type: title
+  title:
+    zh: 重庆大学优秀学生干部
+    en: Outstanding Student Leader, Chongqing University
+  featured: false
+  news: false
+- date: '2022'
+  type: title
+  title:
+    zh: 重庆大学青年志愿者先进个人
+    en: Outstanding Youth Volunteer, Chongqing University
+  featured: false
+  news: false
+- date: '2021'
+  type: title
+  title:
+    zh: 重庆大学社会实践最佳宣传奖（负责人）
+    en: Best Publicity Award for Social Practice (Team Leader), Chongqing University
+  featured: false
+  news: false
+- date: '2023'
   type: scholarship
   title:
-    zh: 国家奖学金（3次）
-    en: National Scholarship (three times)
-  agency:
-    zh: 中华人民共和国教育部
-    en: Ministry of Education of the People’s Republic of China
+    zh: 国家奖学金
+    en: National Scholarship
+  featured: true
+  news: false
+- date: '2023'
+  type: scholarship
+  title:
+    zh: 感恩中国近现代科学家奖学金
+    en: Scholarship in Gratitude to Modern and Contemporary Chinese Scientists
   featured: true
   news: false
 - date: '2022'
   type: scholarship
   title:
-    zh: Scholarship in Gratitude to Modern and Contemporary Chinese Scientists
-    en: Scholarship in Gratitude to Modern and Contemporary Chinese Scientists
-  agency:
-    zh: Southwest Jiaotong University–Jianyong Education Development Center
-    en: Southwest Jiaotong University–Jianyong Education Development Center
-  featured: true
+    zh: 国家奖学金
+    en: National Scholarship
+  featured: false
   news: false
-- start: '2020'
-  end: '2024'
+- date: '2021'
   type: scholarship
   title:
-    zh: 一等奖学金（7次）
-    en: First-Class Scholarship (seven times)
-  agency:
-    zh: 重庆大学
-    en: Chongqing University
-  featured: true
+    zh: 国家奖学金
+    en: National Scholarship
+  featured: false
+  news: false
+- date: 2020–2024
+  type: scholarship
+  title:
+    zh: 重庆大学优秀学生综合奖学金（一等，7次）
+    en: First-Class Comprehensive Scholarship for Outstanding Students, Chongqing University (7 times)
+  featured: false
   news: false
